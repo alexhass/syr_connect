@@ -864,7 +864,6 @@ MODEL_SIGNATURES: tuple[SyrConnectModelSignature, ...] = (
         manufacturer="Reliance Valves",
         name="safefloorrwc",
         # TODO: Untested model.
-        srn_prefix="43",
         statistics=_STATISTICS_SAFEFLOOR,
     ),
     SyrConnectModelSignature(
@@ -932,7 +931,6 @@ MODEL_SIGNATURES: tuple[SyrConnectModelSignature, ...] = (
         not_codes=NOT_CODES_NONE,
         wrn_codes=WRN_CODES_NONE,
         # TODO: Untested model.
-        # srn_prefix="38",
         # Version string: "Safe-Tech V3.53", see https://www.youtube.com/watch?v=apdL8SLZ64Q&t=585s
         # The device reports a version string that looks like "Safe-Tech V4.08" firmware installed.
         # ver_prefix="Safe-Tech V3",
@@ -947,7 +945,6 @@ MODEL_SIGNATURES: tuple[SyrConnectModelSignature, ...] = (
         name="safetechrwc",
         not_codes=NOT_CODES_NONE,
         # TODO: Untested model.
-        srn_prefix="42",
         wrn_codes=WRN_CODES_NONE,
     ),
     SyrConnectModelSignature(
@@ -986,7 +983,6 @@ MODEL_SIGNATURES: tuple[SyrConnectModelSignature, ...] = (
         name="safetechpluswifi",
         not_codes=NOT_CODES_NONE,
         # TODO: Untested model.
-        srn_prefix="39",
         wrn_codes=WRN_CODES_NONE,
     ),
     SyrConnectModelSignature(
@@ -1059,7 +1055,6 @@ MODEL_SIGNATURES: tuple[SyrConnectModelSignature, ...] = (
             "getRCP": _RCP_VALUES_HYGBOX,
         },
         # TODO: Untested model.
-        srn_prefix="37",
     ),
     SyrConnectModelSignature(
         ala_codes=ALA_CODES_DOSINGPUMP,
@@ -1071,8 +1066,6 @@ MODEL_SIGNATURES: tuple[SyrConnectModelSignature, ...] = (
         name="dosingpump",
         # TODO: Untested model.
         # Probably the SYR NeoDos Connect; not yet confirmed by the manufacturer.
-        # Unverified serial prefix from documentation, missing infix 'AAA' and match condition.
-        srn_prefix="2031",
     ),
     # ── Trio LS platform (dk=1100-1113) ──────────────────────────────────────────
     SyrConnectModelSignature(
