@@ -1102,7 +1102,7 @@ def test_extra_getsta_getalm_getle_and_gett1_mappings(
     assert alm.translation_key == "getalm"
 
     le = SyrConnectSensor(coord, "dev_map", "Device Map", "getLE")
-    assert le.native_value == 100
+    assert le.native_value == 200
 
     t1 = SyrConnectSensor(coord, "dev_map", "Device Map", "getT1")
     assert t1.native_value == 1.5
@@ -2784,8 +2784,8 @@ async def test_sensor_getle_value_mapping(hass: HomeAssistant) -> None:
     coordinator = _build_coordinator(hass, data)
 
     le_sensor = SyrConnectSensor(coordinator, "device1", "Device 1", "getLE")
-    # Mapped display value (matches LE_VALUE_MAP of the library)
-    assert le_sensor.native_value == 250  # Mapped display value
+    # Without a firmware version in getVER a step is 100 l
+    assert le_sensor.native_value == 500
 
 
 async def test_sensor_getul_value_mapping(hass: HomeAssistant) -> None:

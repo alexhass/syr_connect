@@ -99,12 +99,12 @@ async def test_safetplus_leak_protection_selects(
     )
 
     assert set(selects) == {"getLE", "getT1", "getTMP", "getUL"}
-    # Firmware 2.00: steps of 100 l from 100 l on; getLE "2" is 200 l
+    # Firmware 2.00: steps of 50 l from 100 l on; getLE "2" is 100 l
     assert isinstance(selects["getLE"], SyrConnectLeakVolumeSelect)
     assert selects["getLE"].options == [
-        f"{liters} L" for liters in range(100, 1501, 100)
+        f"{liters} L" for liters in range(100, 1501, 50)
     ]
-    assert selects["getLE"].current_option == "200 L"
+    assert selects["getLE"].current_option == "100 L"
     assert selects["getUL"].options == ["off", *(str(raw) for raw in range(1, 11))]
     assert selects["getUL"].current_option == "5"
     assert selects["getT1"].options == ["off", *(str(raw) for raw in range(1, 51))]
@@ -126,7 +126,7 @@ async def test_safetplus_leak_protection_selects(
 @pytest.mark.parametrize(
     ("key", "option", "value"),
     [
-        pytest.param("getLE", "500 L", 5, id="present-volume"),
+        pytest.param("getLE", "500 L", 10, id="present-volume"),
         pytest.param("getUL", "off", 0, id="back-to-present"),
         pytest.param("getT1", "50", 50, id="leakage-time"),
         pytest.param("getTMP", "3600", 3600, id="deactivate"),
@@ -161,7 +161,7 @@ async def test_safetplus_old_firmware_and_running_deactivation(
     ],
     mock_add_entities: Callable[[], tuple[list[Any], Mock]],
 ) -> None:
-    """Old firmware has steps of 50 l; a running deactivation shows no option."""
+    """Old firmware has steps of 100 l; a running deactivation shows no option."""
     selects, coordinator = await _selects(
         hass,
         create_mock_entry_with_coordinator,
@@ -170,12 +170,12 @@ async def test_safetplus_old_firmware_and_running_deactivation(
     )
 
     assert selects["getLE"].options == [
-        f"{liters} L" for liters in range(100, 1501, 50)
+        f"{liters} L" for liters in range(100, 1501, 100)
     ]
-    assert selects["getLE"].current_option == "100 L"
+    assert selects["getLE"].current_option == "200 L"
     assert selects["getTMP"].current_option is None
 
-    await selects["getLE"].async_select_option("150 L")
+    await selects["getLE"].async_select_option("300 L")
 
     coordinator.async_set_device_value.assert_called_once_with("device1", "setLE", 3)
 
@@ -198,11 +198,20 @@ async def test_safetplus_leak_volume_select_without_value(
     assert selects["getLE"].current_option is None
 
 
+@pytest.mark.parametrize(
+    ("raw", "liters"),
+    [
+        pytest.param("2", 100, id="fixture"),
+        pytest.param("16", 800, id="issue-128"),
+    ],
+)
 def test_safetplus_present_volume_sensor_follows_firmware(
     create_mock_coordinator: Callable[..., MagicMock],
+    raw: str,
+    liters: int,
 ) -> None:
-    """The getLE sensor shows 200 l for the step 2 with firmware 2.00."""
-    coordinator = create_mock_coordinator(_fixture_data())
+    """The getLE sensor shows steps of 50 l with firmware 2.00."""
+    coordinator = create_mock_coordinator(_fixture_data(getLE=raw))
     sensor = SyrConnectSensor(coordinator, "device1", "Test Device", "getLE")
 
-    assert sensor.native_value == 200
+    assert sensor.native_value == liters

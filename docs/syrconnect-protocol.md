@@ -996,7 +996,7 @@ These properties are only available on devices that contain leakage protection, 
 | getFLF | "10" | L/h? | | | Minimum flow filter threshold (SafeTech+) |
 | getFLL | "0 50000" | | | | Minimum and maximum flow limits — two values (Safe-T+) |
 | getLDT | "0" | s? | | | Leak detection timeout (SafeTech, SafeTech+) |
-| getLE / setLE | "4" | L | | | Leakage volume limit – present profile, in steps that depend on the firmware (getVER): below 1.29 raw × 50 L, 2–30 (100–1500 L); from 1.29 raw × 100 L, 2–15 (200–1500 L); from 1.39 raw × 100 L, 1–15 (100–1500 L). With getLE_max the highest raw value is getLE_max − 1 |
+| getLE / setLE | "4" | L | | | Leakage volume limit – present profile, in steps that depend on the firmware (getVER): below 1.29 raw × 100 L, 1–15 (100–1500 L); from 1.29 raw × 50 L, 1–30 (50–1500 L); from 1.39 raw × 50 L, 2–30 (100–1500 L). With getLE_max the highest raw value is getLE_max − 1 |
 | getLWT / setLWT | "90" | % | USER | 90 | Leakage warning threshold. Range: 80–99 (LEXplus10SL, SafeTech) |
 | getNET | "" = none<br>"511" = 5.11V<br>"11,86" = 11.86V<br>"ADC:950 6,16V" = 6.16V | | USER | | Mains voltage. 4 formats exists; |
 | getNPS | "22" | s | SERVICE | | No turbine pulses since, 0–4294967295 (Trio DFR/LS, SafeTech, SafeTech+) |

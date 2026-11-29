@@ -292,11 +292,11 @@ def parse_code_value[V](
 
 
 # Firmware version of the Safe-T+ (getVER) from which it takes the leak protection level
-# while present (getLE) in steps of 100 l instead of 50 l
-_LE_FIRMWARE_STEP_100 = (1, 29)
+# while present (getLE) in steps of 50 l instead of 100 l
+_LE_FIRMWARE_STEP_50 = (1, 29)
 
-# Firmware version of the Safe-T+ (getVER) from which the lowest step of getLE is 1
-_LE_FIRMWARE_LOWEST_STEP_1 = (1, 39)
+# Firmware version of the Safe-T+ (getVER) from which the lowest step of getLE is 2
+_LE_FIRMWARE_LOWEST_STEP_2 = (1, 39)
 
 # Version number in getVER, e.g. "2.00" in "Safe-T+ V2.00e"
 _FIRMWARE_VERSION_PATTERN = re.compile(r"[Vv]([0-9]+(?:\.[0-9]+){0,3})")
@@ -320,11 +320,11 @@ def get_le_step(status: SyrConnectStatus) -> int:
     """Liters per raw step of the leak protection level while present (getLE, Safe-T+).
 
     Formats:
-    - Firmware below 1.29 or unknown: 50
-    - Firmware 1.29 and later: 100
+    - Firmware below 1.29 or unknown: 100
+    - Firmware 1.29 and later: 50
     """
     version = get_firmware_version(status)
-    return 100 if version is not None and version >= _LE_FIRMWARE_STEP_100 else 50
+    return 50 if version is not None and version >= _LE_FIRMWARE_STEP_50 else 100
 
 
 def get_le_raw_values(status: SyrConnectStatus) -> list[int]:
@@ -334,13 +334,13 @@ def get_le_raw_values(status: SyrConnectStatus) -> list[int]:
     depends on the firmware.
 
     Formats:
-    - Firmware below 1.29 or unknown: 2-30 (100-1500 l)
-    - Firmware 1.29 to below 1.39: 2-15 (200-1500 l)
-    - Firmware 1.39 and later: 1-15 (100-1500 l)
-    - getLE_max "10", firmware below 1.29: 2-9
+    - Firmware below 1.29 or unknown: 1-15 (100-1500 l)
+    - Firmware 1.29 to below 1.39: 1-30 (50-1500 l)
+    - Firmware 1.39 and later: 2-30 (100-1500 l)
+    - getLE_max "10", firmware below 1.29: 1-9
     """
     version = get_firmware_version(status)
-    lowest = 1 if version is not None and version >= _LE_FIRMWARE_LOWEST_STEP_1 else 2
+    lowest = 2 if version is not None and version >= _LE_FIRMWARE_LOWEST_STEP_2 else 1
     highest = 15 if get_le_step(status) == 100 else 30
     le_max = parse_int(status.get("getLE_max"))
     if le_max is not None and le_max > 0:
@@ -354,8 +354,8 @@ def parse_le_value(
     """Leak protection level while present (getLE, Safe-T+): raw step -> liters.
 
     Formats:
-    - Firmware below 1.29: "2" -> 100 l
-    - Firmware 1.29 and later: "2" -> 200 l
+    - Firmware below 1.29: "2" -> 200 l
+    - Firmware 1.29 and later: "2" -> 100 l
     - No step: "0", "1.5", "" -> None
     """
     number = parse_float(value)

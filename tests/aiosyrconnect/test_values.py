@@ -1174,20 +1174,22 @@ def test_get_firmware_version(version: Any, expected: tuple[int, ...] | None) ->
 @pytest.mark.parametrize(
     ("status", "step", "raw_values"),
     [
-        pytest.param({}, 50, list(range(2, 31)), id="unknown-firmware"),
-        pytest.param({"getVER": "Safe-T+ V1.28"}, 50, list(range(2, 31)), id="1.28"),
-        pytest.param({"getVER": "Safe-T+ V1.29"}, 100, list(range(2, 16)), id="1.29"),
-        pytest.param({"getVER": "Safe-T+ V2.00e"}, 100, list(range(1, 16)), id="2.00"),
+        pytest.param({}, 100, list(range(1, 16)), id="unknown-firmware"),
+        pytest.param({"getVER": "Safe-T+ V1.28"}, 100, list(range(1, 16)), id="1.28"),
+        pytest.param({"getVER": "Safe-T+ V1.29"}, 50, list(range(1, 31)), id="1.29"),
+        pytest.param({"getVER": "Safe-T+ V1.38"}, 50, list(range(1, 31)), id="1.38"),
+        pytest.param({"getVER": "Safe-T+ V1.39"}, 50, list(range(2, 31)), id="1.39"),
+        pytest.param({"getVER": "Safe-T+ V2.00e"}, 50, list(range(2, 31)), id="2.00"),
         pytest.param(
             {"getVER": "Safe-T+ V1.28", "getLE_max": "10"},
-            50,
-            list(range(2, 10)),
+            100,
+            list(range(1, 10)),
             id="le-max",
         ),
         pytest.param(
             {"getVER": "Safe-T+ V2.00e", "getLE_max": "0"},
-            100,
-            list(range(1, 16)),
+            50,
+            list(range(2, 31)),
             id="le-max-zero",
         ),
     ],
@@ -1203,14 +1205,15 @@ def test_get_le_steps(
 @pytest.mark.parametrize(
     ("version", "raw", "expected"),
     [
-        ("Safe-T+ V1.28", "2", 100),
-        ("Safe-T+ V1.28", 30, 1500),
-        ("Safe-T+ V2.00e", "2", 200),
-        ("Safe-T+ V2.00e", "15", 1500),
+        ("Safe-T+ V1.28", "2", 200),
+        ("Safe-T+ V1.28", 15, 1500),
+        ("Safe-T+ V2.00e", "2", 100),
+        ("Safe-T+ V2.00e", "16", 800),
+        ("Safe-T+ V2.00e", "30", 1500),
         ("Safe-T+ V2.00e", "0", None),
         ("Safe-T+ V2.00e", "", None),
     ],
 )
 def test_parse_le_value(version: str, raw: Any, expected: int | None) -> None:
-    """A step of getLE is 50 l before firmware 1.29, 100 l from 1.29 on."""
+    """A step of getLE is 100 l before firmware 1.29, 50 l from 1.29 on."""
     assert parse_le_value({"getVER": version}, raw) == expected
