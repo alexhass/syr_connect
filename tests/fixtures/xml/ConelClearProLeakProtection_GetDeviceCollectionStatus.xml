@@ -7,7 +7,7 @@
   <dvs>
     <d dg="653d4c60-11e0-f011-aa8c-0cc47a087b23" sbt="" sta="2" dst="2" ast="1" so="1">
       <ci f="-" b="-" m="-" />
-      <c n="getSRN" v="500AAA123456" dt="06.10.2026 10:08:39" />
+      <c n="getSRN" v="500AAA12345" dt="06.10.2026 10:08:39" />
       <c n="getALA" v="ff" dt="25.09.2026 05:12:14" />
       <c n="getNOT" v="ff" />
       <c n="getWRN" v="ff" />
@@ -175,5 +175,5 @@
       <c n="getVER" v="MuCo V.2.24" />
     </d>
   </dvs>
-  <cs v="1E6FC" />
+  <cs v="1E661" />
 </sc>
