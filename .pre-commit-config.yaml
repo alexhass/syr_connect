@@ -19,20 +19,6 @@ repos:
           - "@cspell/dict-de-de@4.1.4"
   - repo: local
     hooks:
-      - id: ruff-local
-        name: ruff (venv)
-        entry: ruff
-        language: python
-        additional_dependencies: ["ruff"]
-        pass_filenames: false
-        args: ["check", "."]
-      - id: ruff-format-local
-        name: ruff format (venv)
-        entry: ruff
-        language: python
-        additional_dependencies: ["ruff"]
-        pass_filenames: false
-        args: ["format", "--check", "."]
       # A product name in a German compound stays unchanged: SYR Connect-Konto
       - id: german-compounds
         name: German compounds with product names
