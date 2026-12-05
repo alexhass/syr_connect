@@ -21,6 +21,7 @@ applyTo: "custom_components/syr_connect/{*.py,helpers/*.py,translations/*.json}"
 - The `title` of an issue is a name with a state, without a period: `{entry} not reachable`, `{entry} nicht erreichbar`. A qualifier goes in parentheses: `{entry} not reachable (network)`.
 - The `description` of an issue consists of complete sentences, each ending with a period, in this order: what happened, what follows for the devices, what must be checked (only if the user can do something), when the message disappears.
 - Verify with `python scripts/find_missing_translations.py`.
+- The ioBroker adapter takes the sensor descriptions, the setting values and the translations from this project. After a change of them, the export is run and its files are committed in the adapter, see `scripts/export_iobroker_data.md`.
 
 ## Wording
 
