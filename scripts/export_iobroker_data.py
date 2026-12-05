@@ -125,7 +125,7 @@ def camel(name: str) -> str:
 
 
 def write(adapter: Path, path: str, data: Any) -> None:
-    """Write a JSON file in the format of the adapter (4 spaces, final newline).
+    """Write a JSON file in the format of the adapter (4 spaces, LF, final newline).
 
     Args:
         adapter: Root of the adapter checkout.
@@ -134,8 +134,11 @@ def write(adapter: Path, path: str, data: Any) -> None:
     """
     target = adapter / path
     target.parent.mkdir(parents=True, exist_ok=True)
+    # The adapter keeps LF line endings; text mode would write CRLF on Windows
     target.write_text(
-        json.dumps(data, indent=4, ensure_ascii=False) + "\n", encoding="utf-8"
+        json.dumps(data, indent=4, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
     print(f"wrote {path}")
 
