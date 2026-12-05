@@ -61,7 +61,6 @@ try:
     from custom_components.syr_connect.models import _SYR_CONNECT_MODEL_PROFILES
     from custom_components.syr_connect.select import _SYR_CONNECT_SELECT_TYPES
     from custom_components.syr_connect.sensor import (
-        _SYR_CONNECT_SENSOR_PROFILE_ONLY_KEYS,
         _SYR_CONNECT_SENSOR_SUPPORTED_KEYS,
         _SYR_CONNECT_SENSOR_TYPES,
     )
@@ -305,12 +304,13 @@ def export_datapoints(adapter: Path) -> None:
         "button": [d.key for d in _SYR_CONNECT_BUTTON_TYPES],
         "valve": [d.key for d in _SYR_CONNECT_VALVE_TYPES],
         "update": [d.key for d in _SYR_CONNECT_UPDATE_TYPES],
+        # The global sensor allowlist already leaves out the keys that only a device
+        # profile enables, so the adapter needs no list of them
         "allowlists": {
             "sensor": to_json(_SYR_CONNECT_SENSOR_SUPPORTED_KEYS),
             "binarySensor": to_json(_SYR_CONNECT_BINARY_SENSOR_SUPPORTED_KEYS),
             "update": to_json(_SYR_CONNECT_UPDATE_SUPPORTED_KEYS),
         },
-        "sensorProfileOnlyKeys": to_json(_SYR_CONNECT_SENSOR_PROFILE_ONLY_KEYS),
     }
     write(adapter, "lib/data/datapoints.json", data)
 
