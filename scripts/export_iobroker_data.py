@@ -276,8 +276,6 @@ def export_datapoints(adapter: Path) -> None:
             "unit": to_json(description.native_unit_of_measurement),
             "deviceClass": to_json(description.device_class),
             "stateClass": to_json(description.state_class),
-            "category": to_json(description.entity_category),
-            "enabled": description.entity_registry_enabled_default,
             "precision": description.suggested_display_precision,
             "keepAsString": description.keep_as_string,
             "divideBy": description.divide_by,
@@ -290,7 +288,6 @@ def export_datapoints(adapter: Path) -> None:
     binary_sensors = {
         description.key: {
             "deviceClass": to_json(description.device_class),
-            "category": to_json(description.entity_category),
             "hiddenWhen": description.hidden_when,
             "isOnFn": description.is_on_fn.__name__ if description.is_on_fn else None,
         }
