@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Export the device knowledge as JSON for the ioBroker adapter ioBroker.syrconnectapp.
 
-The adapter (https://github.com/alexhass/ioBroker.syrconnectapp) has a JavaScript port
+The adapter (https://github.com/TA2k/ioBroker.syrconnectapp) has a JavaScript port
 of the library aiosyrconnect. The logic is ported by hand; the data is exported by this
 script, so a new model, code, setting value or text is added once, here, and the adapter
 gets it with the next export:

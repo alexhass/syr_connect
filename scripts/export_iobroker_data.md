@@ -1,6 +1,6 @@
 # export_iobroker_data.py - Command Reference
 
-The ioBroker adapter [ioBroker.syrconnectapp](https://github.com/alexhass/ioBroker.syrconnectapp) has a JavaScript port of the library aiosyrconnect. Its logic is ported by hand; its device data comes from this project. The script writes the device data as JSON into a checkout of the adapter, so a new model, code, setting value or text is added once, here.
+The ioBroker adapter [ioBroker.syrconnectapp](https://github.com/TA2k/ioBroker.syrconnectapp) has a JavaScript port of the library aiosyrconnect. Its logic is ported by hand; its device data comes from this project. The script writes the device data as JSON into a checkout of the adapter, so a new model, code, setting value or text is added once, here.
 
 ## Requirements
 
