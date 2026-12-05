@@ -23,17 +23,20 @@ If a module is missing, the script names it and exits. If the path holds no `io-
 | File in the adapter | Content | Source in this project |
 | ------ | ------ | ------ |
 | `lib/syrconnect/data/protocol.json` | Cloud services, constants, code tables, setting values, value tables, commands | `aiosyrconnect/const.py`, `codes.py`, `units.py`, `settings.py`, `values.py`, `commands.py` |
-| `lib/syrconnect/data/signatures.json` | Model signatures | `aiosyrconnect/model_detection.py` |
+| `lib/syrconnect/data/signatures.json` | Model signatures; code and unit tables are referenced by their name | `aiosyrconnect/model_detection.py` |
 | `lib/data/datapoints.json` | Sensor descriptions and the global allowlists | `sensor.py`, `binary_sensor.py`, `select.py`, `switch.py`, `button.py`, `valve.py`, `update.py` |
-| `lib/data/profiles.json` | Device profiles and the profile of every model | `devices/*.py`, `models.py` |
+| `lib/data/profiles.json` | Device profiles, written once per device file, and the profile of every model | `devices/*.py`, `models.py` |
 | `lib/data/i18n.json` | Names and state texts of the entities in all languages | `translations/*.json` |
 | `admin/jsonConfig.json` | Options of the app and model selection; the rest of the file stays unchanged | `aiosyrconnect/const.py`, `aiosyrconnect/model_detection.py` |
+
+The translations cover `en`, `de`, `es`, `fr`, `it`, `nl`, `pl` and `pt`. ioBroker shows the English text for its other languages (`ru`, `uk`, `zh-cn`).
 
 ## When to Run It
 
 After a change of one of the sources above: a new or changed model, device profile, code, setting value, sensor description or translation. Then, in the adapter:
 
-1. Run `npm test`, `npm run lint` and `npm run check`.
-2. Commit the written files together with the JavaScript that the change needs. New logic, such as a new value format or command, is ported to the adapter by hand.
+1. Check the written changes with `git diff`.
+2. Run `npm test`, `npm run lint` and `npm run check`.
+3. Commit the written files together with the JavaScript that the change needs. New logic, such as a new value format or command, is ported to the adapter by hand.
 
 The written files are not edited by hand in the adapter. An export without changes in this project leaves them unchanged.
