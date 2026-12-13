@@ -226,6 +226,13 @@
       "getcwl": {
         "name": "Warnschwelle der Restkapazität"
       },
+      "getdma": {
+        "name": "Mikroleckage-Alarmmodus",
+        "state": {
+          "1": "Warnung",
+          "2": "Alarm"
+        }
+      },
       "getdmo": {
         "name": "Betriebsart",
         "state": {
@@ -235,12 +242,23 @@
           "3": "Niedrig"
         }
       },
+      "getdrp": {
+        "name": "Mikroleckage-Test-Intervall",
+        "state": {
+          "1": "Täglich",
+          "2": "Wöchentlich",
+          "3": "Monatlich"
+        }
+      },
       "getdsl": {
         "name": "Dosiermittel",
         "state": {
           "1": "Dosiermittel 1",
           "2": "Dosiermittel 2"
         }
+      },
+      "getdtt": {
+        "name": "Mikroleckage-Test-Zeit"
       },
       "getf2t": {
         "name": "Maximale Spüldauer"
@@ -281,6 +299,9 @@
       },
       "getlot": {
         "name": "Maximale Ausgangsleitfähigkeit"
+      },
+      "getlwt": {
+        "name": "Leckage-Warnschwellwert"
       },
       "getmih": {
         "name": "Luftfeuchtigkeit (Minimal)",
@@ -478,11 +499,65 @@
           "off": "Aus"
         }
       },
+      "getnmt": {
+        "name": "Zeit bis Ventilselbsttest aktiv wird"
+      },
+      "getnpt": {
+        "name": "Zeit bis der Durchflusssensor-Alarm aktiv wird"
+      },
       "getohw": {
         "name": "Weichwasserhärte"
       },
       "getowh": {
         "name": "Weichwasserhärte"
+      },
+      "getpf1": {
+        "name": "Durchflussleckage-Schwellwert 1"
+      },
+      "getpf2": {
+        "name": "Durchflussleckage-Schwellwert 2"
+      },
+      "getpf3": {
+        "name": "Durchflussleckage-Schwellwert 3"
+      },
+      "getpf4": {
+        "name": "Durchflussleckage-Schwellwert 4"
+      },
+      "getpf5": {
+        "name": "Durchflussleckage-Schwellwert 5"
+      },
+      "getpf6": {
+        "name": "Durchflussleckage-Schwellwert 6"
+      },
+      "getpf7": {
+        "name": "Durchflussleckage-Schwellwert 7"
+      },
+      "getpf8": {
+        "name": "Durchflussleckage-Schwellwert 8"
+      },
+      "getpr1": {
+        "name": "Rückkehrzeit zum Anwesend-Profil (Profil 1)"
+      },
+      "getpr2": {
+        "name": "Rückkehrzeit zum Anwesend-Profil (Profil 2)"
+      },
+      "getpr3": {
+        "name": "Rückkehrzeit zum Anwesend-Profil (Profil 3)"
+      },
+      "getpr4": {
+        "name": "Rückkehrzeit zum Anwesend-Profil (Profil 4)"
+      },
+      "getpr5": {
+        "name": "Rückkehrzeit zum Anwesend-Profil (Profil 5)"
+      },
+      "getpr6": {
+        "name": "Rückkehrzeit zum Anwesend-Profil (Profil 6)"
+      },
+      "getpr7": {
+        "name": "Rückkehrzeit zum Anwesend-Profil (Profil 7)"
+      },
+      "getpr8": {
+        "name": "Rückkehrzeit zum Anwesend-Profil (Profil 8)"
       },
       "getprf": {
         "name": "Aktives Leckageschutz-Profil",
@@ -490,6 +565,54 @@
           "1": "Anwesend",
           "2": "Abwesend"
         }
+      },
+      "getpt1": {
+        "name": "Leckageschutzzeit 1"
+      },
+      "getpt2": {
+        "name": "Leckageschutzzeit 2"
+      },
+      "getpt3": {
+        "name": "Leckageschutzzeit 3"
+      },
+      "getpt4": {
+        "name": "Leckageschutzzeit 4"
+      },
+      "getpt5": {
+        "name": "Leckageschutzzeit 5"
+      },
+      "getpt6": {
+        "name": "Leckageschutzzeit 6"
+      },
+      "getpt7": {
+        "name": "Leckageschutzzeit 7"
+      },
+      "getpt8": {
+        "name": "Leckageschutzzeit 8"
+      },
+      "getpv1": {
+        "name": "Volumenleckageschwellwert 1"
+      },
+      "getpv2": {
+        "name": "Volumenleckageschwellwert 2"
+      },
+      "getpv3": {
+        "name": "Volumenleckageschwellwert 3"
+      },
+      "getpv4": {
+        "name": "Volumenleckageschwellwert 4"
+      },
+      "getpv5": {
+        "name": "Volumenleckageschwellwert 5"
+      },
+      "getpv6": {
+        "name": "Volumenleckageschwellwert 6"
+      },
+      "getpv7": {
+        "name": "Volumenleckageschwellwert 7"
+      },
+      "getpv8": {
+        "name": "Volumenleckageschwellwert 8"
       },
       "getrcd": {
         "name": "Zeitraum der Füllungen",
@@ -2016,6 +2139,9 @@
           "true": "Aktiviert"
         }
       },
+      "getbsa": {
+        "name": "Bodensensor-Überwachung"
+      },
       "getbuz": {
         "name": "Signalton bei Alarm",
         "state": {
@@ -2044,6 +2170,78 @@
       },
       "getmfl": {
         "name": "Manuelle Befüllung"
+      },
+      "getpb1": {
+        "name": "Summer (Profil 1)"
+      },
+      "getpb2": {
+        "name": "Summer (Profil 2)"
+      },
+      "getpb3": {
+        "name": "Summer (Profil 3)"
+      },
+      "getpb4": {
+        "name": "Summer (Profil 4)"
+      },
+      "getpb5": {
+        "name": "Summer (Profil 5)"
+      },
+      "getpb6": {
+        "name": "Summer (Profil 6)"
+      },
+      "getpb7": {
+        "name": "Summer (Profil 7)"
+      },
+      "getpb8": {
+        "name": "Summer (Profil 8)"
+      },
+      "getpm1": {
+        "name": "Mikroleckage-Test (Profil 1)"
+      },
+      "getpm2": {
+        "name": "Mikroleckage-Test (Profil 2)"
+      },
+      "getpm3": {
+        "name": "Mikroleckage-Test (Profil 3)"
+      },
+      "getpm4": {
+        "name": "Mikroleckage-Test (Profil 4)"
+      },
+      "getpm5": {
+        "name": "Mikroleckage-Test (Profil 5)"
+      },
+      "getpm6": {
+        "name": "Mikroleckage-Test (Profil 6)"
+      },
+      "getpm7": {
+        "name": "Mikroleckage-Test (Profil 7)"
+      },
+      "getpm8": {
+        "name": "Mikroleckage-Test (Profil 8)"
+      },
+      "getpw1": {
+        "name": "Leckagewarnung (Profil 1)"
+      },
+      "getpw2": {
+        "name": "Leckagewarnung (Profil 2)"
+      },
+      "getpw3": {
+        "name": "Leckagewarnung (Profil 3)"
+      },
+      "getpw4": {
+        "name": "Leckagewarnung (Profil 4)"
+      },
+      "getpw5": {
+        "name": "Leckagewarnung (Profil 5)"
+      },
+      "getpw6": {
+        "name": "Leckagewarnung (Profil 6)"
+      },
+      "getpw7": {
+        "name": "Leckagewarnung (Profil 7)"
+      },
+      "getpw8": {
+        "name": "Leckagewarnung (Profil 8)"
       },
       "getssa": {
         "name": "Automatische Rückspülung",

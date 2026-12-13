@@ -296,6 +296,8 @@ A integração oferece uma monitorização completa dos dispositivos:
 #### Interruptores
 
 - **Alarme sonoro**: Ativar ou desativar o alarme sonoro em caso de alarme.
+- **Monitorização do sensor de pavimento**: Ativar ou desativar a monitorização dos sensores de pavimento (TRIO Lock Connect).
+- **Teste de microfuga**, **Alerta de fuga**, **Sinal sonoro** (por perfil): Ativar ou desativar o teste de microfuga, o alerta de fuga e o sinal sonoro de cada perfil de proteção contra fugas ativo (TRIO Lock Connect).
 - **Permitir mudança de perfil no dispositivo**: Permitir ou bloquear a mudança do perfil de proteção contra fugas com o botão do dispositivo.
 - **Modo de enchimento**: Ativar ou desativar o enchimento automático (CLEAR PRO FILL All-in-One, AC All-in-One 3228 Connect, AC 3200 Connect e os seus dispositivos idênticos de outras marcas, All-in-One+).
 - **Enchimento inicial**: Iniciar ou parar o enchimento inicial (CLEAR PRO FILL All-in-One, AC All-in-One 3228 Connect, AC 3200 Connect e os seus dispositivos idênticos de outras marcas, All-in-One+).
@@ -321,6 +323,8 @@ A integração oferece uma monitorização completa dos dispositivos:
 - **Doseamento** (NeoDos Connect): Tamanho do bidão, líquido de doseamento e modo de funcionamento.
 - **Retrolavagem** (retrolavagem automática RSA): Intervalo de retrolavagem e intervalo de lembrete de retrolavagem (1–365 dias).
 - **Proteção contra fugas** (Safe-T+): Nível de proteção contra fugas em presença e em ausência (um nível em ausência ativa o perfil de ausência, «Desligado» volta ao perfil de presença), tempo de fuga e desativação temporária da proteção contra fugas.
+- **Proteção contra fugas** (TRIO Lock Connect): Limite de fuga por volume, tempo de proteção contra fugas, limite de fuga por caudal e tempo de retorno ao perfil Presente de cada perfil de proteção contra fugas ativo («0» desativa um limite ou o retorno), limite de aviso de fuga, duração do alarme, desativação temporária da proteção contra fugas, tempo até ao autoteste da válvula e tempo até ao alarme do sensor de caudal.
+- **Teste de microfuga** (TRIO Lock Connect): Modo de alarme (aviso ou alarme), intervalo do teste (diário, semanal ou mensal) e hora do teste (intervalos de 15 minutos).
 
 #### Controlo da válvula
 

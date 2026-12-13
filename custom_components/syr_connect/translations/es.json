@@ -226,6 +226,13 @@
       "getcwl": {
         "name": "Umbral de advertencia de capacidad restante"
       },
+      "getdma": {
+        "name": "Modo de alarma de microfugas",
+        "state": {
+          "1": "Advertencia",
+          "2": "Alarma"
+        }
+      },
       "getdmo": {
         "name": "Modo de funcionamiento",
         "state": {
@@ -235,12 +242,23 @@
           "3": "Bajo"
         }
       },
+      "getdrp": {
+        "name": "Intervalo de prueba de microfugas",
+        "state": {
+          "1": "Diario",
+          "2": "Semanal",
+          "3": "Mensual"
+        }
+      },
       "getdsl": {
         "name": "Producto de dosificación",
         "state": {
           "1": "Producto de dosificación 1",
           "2": "Producto de dosificación 2"
         }
+      },
+      "getdtt": {
+        "name": "Tiempo de prueba de microfugas"
       },
       "getf2t": {
         "name": "Duración máxima de purga"
@@ -281,6 +299,9 @@
       },
       "getlot": {
         "name": "Conductividad máxima de salida"
+      },
+      "getlwt": {
+        "name": "Umbral de aviso de fuga"
       },
       "getmih": {
         "name": "Humedad (mínima)",
@@ -478,11 +499,65 @@
           "off": "Apagado"
         }
       },
+      "getnmt": {
+        "name": "Tiempo hasta autoprueba de válvula"
+      },
+      "getnpt": {
+        "name": "Tiempo hasta alarma de sensor de caudal"
+      },
       "getohw": {
         "name": "Dureza del agua blanda"
       },
       "getowh": {
         "name": "Dureza del agua blanda"
+      },
+      "getpf1": {
+        "name": "Umbral de fuga de caudal 1"
+      },
+      "getpf2": {
+        "name": "Umbral de fuga de caudal 2"
+      },
+      "getpf3": {
+        "name": "Umbral de fuga de caudal 3"
+      },
+      "getpf4": {
+        "name": "Umbral de fuga de caudal 4"
+      },
+      "getpf5": {
+        "name": "Umbral de fuga de caudal 5"
+      },
+      "getpf6": {
+        "name": "Umbral de fuga de caudal 6"
+      },
+      "getpf7": {
+        "name": "Umbral de fuga de caudal 7"
+      },
+      "getpf8": {
+        "name": "Umbral de fuga de caudal 8"
+      },
+      "getpr1": {
+        "name": "Tiempo de retorno al perfil Presente (perfil 1)"
+      },
+      "getpr2": {
+        "name": "Tiempo de retorno al perfil Presente (perfil 2)"
+      },
+      "getpr3": {
+        "name": "Tiempo de retorno al perfil Presente (perfil 3)"
+      },
+      "getpr4": {
+        "name": "Tiempo de retorno al perfil Presente (perfil 4)"
+      },
+      "getpr5": {
+        "name": "Tiempo de retorno al perfil Presente (perfil 5)"
+      },
+      "getpr6": {
+        "name": "Tiempo de retorno al perfil Presente (perfil 6)"
+      },
+      "getpr7": {
+        "name": "Tiempo de retorno al perfil Presente (perfil 7)"
+      },
+      "getpr8": {
+        "name": "Tiempo de retorno al perfil Presente (perfil 8)"
       },
       "getprf": {
         "name": "Perfil de protección contra fugas activo",
@@ -490,6 +565,54 @@
           "1": "Presente",
           "2": "Ausente"
         }
+      },
+      "getpt1": {
+        "name": "Tiempo de protección contra fugas 1"
+      },
+      "getpt2": {
+        "name": "Tiempo de protección contra fugas 2"
+      },
+      "getpt3": {
+        "name": "Tiempo de protección contra fugas 3"
+      },
+      "getpt4": {
+        "name": "Tiempo de protección contra fugas 4"
+      },
+      "getpt5": {
+        "name": "Tiempo de protección contra fugas 5"
+      },
+      "getpt6": {
+        "name": "Tiempo de protección contra fugas 6"
+      },
+      "getpt7": {
+        "name": "Tiempo de protección contra fugas 7"
+      },
+      "getpt8": {
+        "name": "Tiempo de protección contra fugas 8"
+      },
+      "getpv1": {
+        "name": "Umbral de fuga de volumen 1"
+      },
+      "getpv2": {
+        "name": "Umbral de fuga de volumen 2"
+      },
+      "getpv3": {
+        "name": "Umbral de fuga de volumen 3"
+      },
+      "getpv4": {
+        "name": "Umbral de fuga de volumen 4"
+      },
+      "getpv5": {
+        "name": "Umbral de fuga de volumen 5"
+      },
+      "getpv6": {
+        "name": "Umbral de fuga de volumen 6"
+      },
+      "getpv7": {
+        "name": "Umbral de fuga de volumen 7"
+      },
+      "getpv8": {
+        "name": "Umbral de fuga de volumen 8"
       },
       "getrcd": {
         "name": "Periodo de llenado",
@@ -2016,6 +2139,9 @@
           "true": "Activado"
         }
       },
+      "getbsa": {
+        "name": "Supervisión del sensor de suelo"
+      },
       "getbuz": {
         "name": "Zumbador en alarma",
         "state": {
@@ -2044,6 +2170,78 @@
       },
       "getmfl": {
         "name": "Llenado manual"
+      },
+      "getpb1": {
+        "name": "Zumbador (perfil 1)"
+      },
+      "getpb2": {
+        "name": "Zumbador (perfil 2)"
+      },
+      "getpb3": {
+        "name": "Zumbador (perfil 3)"
+      },
+      "getpb4": {
+        "name": "Zumbador (perfil 4)"
+      },
+      "getpb5": {
+        "name": "Zumbador (perfil 5)"
+      },
+      "getpb6": {
+        "name": "Zumbador (perfil 6)"
+      },
+      "getpb7": {
+        "name": "Zumbador (perfil 7)"
+      },
+      "getpb8": {
+        "name": "Zumbador (perfil 8)"
+      },
+      "getpm1": {
+        "name": "Prueba de microfugas (perfil 1)"
+      },
+      "getpm2": {
+        "name": "Prueba de microfugas (perfil 2)"
+      },
+      "getpm3": {
+        "name": "Prueba de microfugas (perfil 3)"
+      },
+      "getpm4": {
+        "name": "Prueba de microfugas (perfil 4)"
+      },
+      "getpm5": {
+        "name": "Prueba de microfugas (perfil 5)"
+      },
+      "getpm6": {
+        "name": "Prueba de microfugas (perfil 6)"
+      },
+      "getpm7": {
+        "name": "Prueba de microfugas (perfil 7)"
+      },
+      "getpm8": {
+        "name": "Prueba de microfugas (perfil 8)"
+      },
+      "getpw1": {
+        "name": "Alerta de fuga (perfil 1)"
+      },
+      "getpw2": {
+        "name": "Alerta de fuga (perfil 2)"
+      },
+      "getpw3": {
+        "name": "Alerta de fuga (perfil 3)"
+      },
+      "getpw4": {
+        "name": "Alerta de fuga (perfil 4)"
+      },
+      "getpw5": {
+        "name": "Alerta de fuga (perfil 5)"
+      },
+      "getpw6": {
+        "name": "Alerta de fuga (perfil 6)"
+      },
+      "getpw7": {
+        "name": "Alerta de fuga (perfil 7)"
+      },
+      "getpw8": {
+        "name": "Alerta de fuga (perfil 8)"
       },
       "getssa": {
         "name": "Retrolavado automático",

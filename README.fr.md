@@ -296,6 +296,8 @@ L'intégration offre une surveillance complète des appareils :
 #### Interrupteurs
 
 - **Avertisseur en cas d'alarme** : Activer ou désactiver l'avertisseur en cas d'alarme.
+- **Surveillance du capteur de sol** : Activer ou désactiver la surveillance des capteurs de sol (TRIO Lock Connect).
+- **Test de microfuite**, **Alerte de fuite**, **Avertisseur** (par profil) : Activer ou désactiver le test de microfuite, l'alerte de fuite et l'avertisseur de chaque profil de protection contre les fuites actif (TRIO Lock Connect).
 - **Autoriser le changement de profil sur l'appareil** : Autoriser ou bloquer le changement du profil de protection contre les fuites avec la touche de l'appareil.
 - **Mode de remplissage** : Activer ou désactiver le remplissage automatique (CLEAR PRO FILL All-in-One, AC All-in-One 3228 Connect, AC 3200 Connect et ses appareils identiques d'autres marques, All-in-One+).
 - **Remplissage initial** : Démarrer ou arrêter le remplissage initial (CLEAR PRO FILL All-in-One, AC All-in-One 3228 Connect, AC 3200 Connect et ses appareils identiques d'autres marques, All-in-One+).
@@ -321,6 +323,8 @@ L'intégration offre une surveillance complète des appareils :
 - **Dosage** (NeoDos Connect) : Taille du bidon, liquide de dosage et mode de fonctionnement.
 - **Contre-lavage** (contre-lavage automatique RSA) : Intervalle de contre-lavage et intervalle de rappel de contre-lavage (1–365 jours).
 - **Protection contre les fuites** (Safe-T+) : Niveau de protection contre les fuites en présence et en absence (un niveau en absence active le profil d'absence, « Désactivé » revient au profil de présence), fuite de temps et désactivation temporaire de la protection contre les fuites.
+- **Protection contre les fuites** (TRIO Lock Connect) : Seuil de fuite de volume, temps de protection fuite, seuil de fuite de débit et temps de retour au profil Présent de chaque profil de protection contre les fuites actif (« 0 » désactive un seuil ou le retour), seuil d'avertissement de fuite, durée de l'alarme, désactivation temporaire de la protection contre les fuites, temps avant l'autotest de la vanne et temps avant l'alarme du capteur de débit.
+- **Test de microfuite** (TRIO Lock Connect) : Mode d'alarme (avertissement ou alarme), intervalle du test (quotidien, hebdomadaire ou mensuel) et heure du test (intervalles de 15 minutes).
 
 #### Commande de la vanne
 

@@ -296,6 +296,8 @@ De integratie biedt een uitgebreide bewaking van de apparaten:
 #### Schakelaars
 
 - **Zoemer bij alarm**: De zoemer bij een alarm in- of uitschakelen.
+- **Vloersensorbewaking**: De bewaking van de vloersensoren in- of uitschakelen (TRIO Lock Connect).
+- **Microlektest**, **Lekwaarschuwing**, **Zoemer** (per profiel): De microlektest, de lekwaarschuwing en de zoemer van elk actief lekbeschermingsprofiel in- of uitschakelen (TRIO Lock Connect).
 - **Profielwissel op het apparaat toestaan**: Het wisselen van het lekbeschermingsprofiel met de knop op het apparaat toestaan of blokkeren.
 - **Vulmodus**: Het automatisch vullen in- of uitschakelen (CLEAR PRO FILL All-in-One, AC All-in-One 3228 Connect, AC 3200 Connect en zijn identieke apparaten van andere merken, All-in-One+).
 - **Eerste vulling**: De eerste vulling starten of stoppen (CLEAR PRO FILL All-in-One, AC All-in-One 3228 Connect, AC 3200 Connect en zijn identieke apparaten van andere merken, All-in-One+).
@@ -321,6 +323,8 @@ De integratie biedt een uitgebreide bewaking van de apparaten:
 - **Dosering** (NeoDos Connect): Grootte van de jerrycan, doseervloeistof en bedrijfsmodus.
 - **Terugspoeling** (automatische terugspoeling RSA): Terugspoelinterval en terugspoelherinneringsinterval (1–365 dagen).
 - **Lekbescherming** (Safe-T+): Lekbeschermingsniveau bij aanwezigheid en bij afwezigheid (een niveau bij afwezigheid schakelt naar het afwezigheidsprofiel, „Uit” terug naar het aanwezigheidsprofiel), lektijd en tijdelijk uitschakelen van de lekbescherming.
+- **Lekbescherming** (TRIO Lock Connect): Volumelekdrempel, lekbeschermingstijd, doorstromingslekdrempel en terugkeertijd naar het aanwezigheidsprofiel van elk actief lekbeschermingsprofiel („0” schakelt een drempel of de terugkeer uit), lekwaarschuwingsdrempel, alarmduur, tijdelijk uitschakelen van de lekbescherming, tijd tot de klepzelftest en tijd tot het alarm van de doorstroomsensor.
+- **Microlektest** (TRIO Lock Connect): Alarmmodus (waarschuwing of alarm), testinterval (dagelijks, wekelijks of maandelijks) en testtijd (intervallen van 15 minuten).
 
 #### Klepbediening
 

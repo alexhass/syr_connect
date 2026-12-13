@@ -296,6 +296,8 @@ Integracja zapewnia kompleksowe monitorowanie urządzeń:
 #### Przełączniki
 
 - **Brzęczyk przy alarmie**: Włączenie lub wyłączenie brzęczyka przy alarmie.
+- **Monitorowanie czujnika podłogowego**: Włączenie lub wyłączenie monitorowania czujników podłogowych (TRIO Lock Connect).
+- **Test mikroprzecieku**, **Ostrzeżenie o wycieku**, **Brzęczyk** (dla profilu): Włączenie lub wyłączenie testu mikroprzecieku, ostrzeżenia o wycieku i brzęczyka każdego aktywnego profilu ochrony przed wyciekiem (TRIO Lock Connect).
 - **Zezwalaj na zmianę profilu na urządzeniu**: Zezwolenie lub zablokowanie zmiany profilu ochrony przed wyciekiem przyciskiem na urządzeniu.
 - **Tryb napełniania**: Włączenie lub wyłączenie automatycznego napełniania (CLEAR PRO FILL All-in-One, AC All-in-One 3228 Connect, AC 3200 Connect i jego identyczne urządzenia innych marek, All-in-One+).
 - **Pierwsze napełnienie**: Uruchomienie lub zatrzymanie pierwszego napełnienia (CLEAR PRO FILL All-in-One, AC All-in-One 3228 Connect, AC 3200 Connect i jego identyczne urządzenia innych marek, All-in-One+).
@@ -321,6 +323,8 @@ Integracja zapewnia kompleksowe monitorowanie urządzeń:
 - **Dozowanie** (NeoDos Connect): Rozmiar kanistra, płyn dozujący i tryb pracy.
 - **Płukanie zwrotne** (automatyczne płukanie zwrotne RSA): Interwał płukania zwrotnego i interwał przypomnienia o płukaniu zwrotnym (1–365 dni).
 - **Ochrona przed wyciekiem** (Safe-T+): Poziom ochrony przed wyciekiem przy obecności i nieobecności (poziom przy nieobecności przełącza na profil nieobecności, „Wyłączony” z powrotem na profil obecności), czas wycieku i tymczasowa dezaktywacja ochrony przed wyciekiem.
+- **Ochrona przed wyciekiem** (TRIO Lock Connect): Próg objętości wycieku, czas ochrony przed wyciekiem, próg przepływu wycieku i czas powrotu do profilu Obecny każdego aktywnego profilu ochrony przed wyciekiem („0” wyłącza próg lub powrót), próg ostrzeżenia o wycieku, czas trwania alarmu, tymczasowa dezaktywacja ochrony przed wyciekiem, czas do autotestu zaworu i czas do alarmu czujnika przepływu.
+- **Test mikroprzecieku** (TRIO Lock Connect): Tryb alarmu (ostrzeżenie lub alarm), interwał testu (codziennie, co tydzień lub co miesiąc) i godzina testu (w odstępach 15-minutowych).
 
 #### Sterowanie zaworem
 

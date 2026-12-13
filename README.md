@@ -296,6 +296,8 @@ The integration provides comprehensive monitoring of the devices:
 #### Switches
 
 - **Buzzer on alarm**: Enable or disable the buzzer on alarm.
+- **Floor sensor monitoring**: Enable or disable the monitoring of the floor sensors (TRIO Lock Connect).
+- **Microleakage test**, **Leak warning**, **Buzzer** (per profile): Enable or disable the microleakage test, the leak warning and the buzzer of every active leak protection profile (TRIO Lock Connect).
 - **Allow profile change on the device**: Allow or block changing the leak protection profile with the button on the device.
 - **Filling mode**: Enable or disable the automatic filling (CLEAR PRO FILL All-in-One, AC All-in-One 3228 Connect, AC 3200 Connect and its identical devices of other brands, All-in-One+).
 - **Initial filling**: Start or stop the initial filling (CLEAR PRO FILL All-in-One, AC All-in-One 3228 Connect, AC 3200 Connect and its identical devices of other brands, All-in-One+).
@@ -321,6 +323,8 @@ The integration provides comprehensive monitoring of the devices:
 - **Dosing** (NeoDos Connect): Canister size, dosing liquid and operating mode.
 - **Backwash** (automatic backwash RSA): Backwash interval and backwash reminder interval (1–365 days).
 - **Leak protection** (Safe-T+): Leak protection level while present and while absent (a level while absent switches to the absent profile, "Off" back to the present profile), leakage time and temporary deactivation of the leak protection.
+- **Leak protection** (TRIO Lock Connect): Volume leakage threshold, leak protection time, flow leakage threshold and return time to the Present profile of every active leak protection profile ("0" disables a threshold or the return), leakage warning threshold, alarm duration, temporary deactivation of the leak protection, time until the valve self-test and time until the flow sensor fault alarm.
+- **Microleakage test** (TRIO Lock Connect): Alarm mode (warning or alarm), test interval (daily, weekly or monthly) and test time (15-minute intervals).
 
 #### Valve control
 
