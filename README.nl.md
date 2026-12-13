@@ -236,6 +236,7 @@ De integratie biedt een uitgebreide bewaking van de apparaten:
 - Lekbeschermingsprofielen 1–8 (volumelimiet, maximale duur, doorstromingsdrempel, waarschuwings- en zoemervlaggen)
 - Timer voor tijdelijke uitschakeling
 - Lekwaarschuwingsdrempel (%)
+- Gekoppelde vloersensoren (serienummers, TRIO Lock Connect)
 
 #### Microlektest (Trio DFR/LS, SafeTech, SafeTech+, TRIO Lock, SafeTech Lock)
 

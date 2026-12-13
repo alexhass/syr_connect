@@ -1295,6 +1295,12 @@
       "getfmt": {
         "name": "Durée maximale de remplissage (remplissage initial)"
       },
+      "getfsl": {
+        "name": "Capteurs de sol appairés",
+        "state": {
+          "none": "Aucun"
+        }
+      },
       "getfvt": {
         "name": "Volume maximal de remplissage (remplissage initial)"
       },

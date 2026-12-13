@@ -236,6 +236,7 @@ A integração oferece uma monitorização completa dos dispositivos:
 - Perfis de proteção contra fugas 1–8 (limite de volume, duração máxima, limiar de caudal, indicadores de aviso e de alarme sonoro)
 - Temporizador de desativação temporária
 - Limiar de aviso de fuga (%)
+- Sensores de pavimento emparelhados (números de série, TRIO Lock Connect)
 
 #### Teste de microfuga (Trio DFR/LS, SafeTech, SafeTech+, TRIO Lock, SafeTech Lock)
 

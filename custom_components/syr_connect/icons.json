@@ -570,6 +570,9 @@
       "getfmt": {
         "default": "mdi:timer-sand"
       },
+      "getfsl": {
+        "default": "mdi:home-flood"
+      },
       "getfvt": {
         "default": "mdi:cup-water"
       },

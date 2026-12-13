@@ -4888,6 +4888,38 @@ async def test_sensor_dtt_utc_to_local_time(
 
 
 @pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ([{"SN": "987654321"}], "987654321"),
+        ([{"SN": "987654321"}, {"SN": "876543210"}], "987654321, 876543210"),
+        ([], "none"),
+        ('[{"SN":"987654321"}]', "987654321"),
+        ("[]", "none"),
+        ("", None),
+        ([{"ID": "987654321"}], None),
+    ],
+)
+async def test_sensor_fsl_paired_floor_sensors(
+    hass: HomeAssistant, raw: Any, expected: str | None
+) -> None:
+    """The paired floor sensors (getFSL) show their serial numbers, "none" without any."""
+    data = {
+        "devices": [
+            {
+                "id": "device1",
+                "name": "Device 1",
+                "project_id": "project1",
+                "status": {"getFSL": raw},
+            }
+        ]
+    }
+    coordinator = _build_coordinator(hass, data)
+    sensor = SyrConnectSensor(coordinator, "device1", "Device 1", "getFSL")
+
+    assert sensor.native_value == expected
+
+
+@pytest.mark.parametrize(
     ("model", "expected"),
     [
         ("SyrSafeTechV4", True),

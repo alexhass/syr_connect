@@ -1295,6 +1295,12 @@
       "getfmt": {
         "name": "Maximale Fülldauer (Erstbefüllung)"
       },
+      "getfsl": {
+        "name": "Gekoppelte Bodensensoren",
+        "state": {
+          "none": "Keine"
+        }
+      },
       "getfvt": {
         "name": "Maximale Füllmenge (Erstbefüllung)"
       },

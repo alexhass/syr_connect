@@ -236,6 +236,7 @@ Die Integration bietet eine umfangreiche Überwachung der Geräte:
 - Leckageschutz-Profile 1–8 (Volumenlimit, maximale Dauer, Durchflussschwelle, Warn- und Signalton-Flags)
 - Timer für temporäre Deaktivierung
 - Leckage-Warnschwellwert (%)
+- Gekoppelte Bodensensoren (Seriennummern, TRIO Lock Connect)
 
 #### Mikroleckage-Test (Trio DFR/LS, SafeTech, SafeTech+, TRIO Lock, SafeTech Lock)
 

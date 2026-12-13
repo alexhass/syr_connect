@@ -31,6 +31,9 @@ although the fixture reports no self-learning results and no getTMP: the
 official API documentation lists both for TRIO Lock Connect, and other
 roles of the same MultiController firmware report real self-learning results.
 
+The paired floor sensors (getFSL) are included from the local JSON API: the JSON
+fixture lists one paired SafeFloor, the XML fixture does not report the key.
+
 If real-device testing shows any of the above (or other) keys are actually
 used, move them into SENSOR_SUPPORTED_KEYS below.
 
@@ -103,7 +106,8 @@ SENSOR_SUPPORTED_KEYS = {
     "getDTC",
     "getDTT",
     "getNPS",
-    # --- Leak Protection (warning threshold; deactivation timer) ---
+    # --- Leak Protection (paired floor sensors; warning threshold; deactivation timer) ---
+    "getFSL",
     "getLWT",
     "getTMP",
     # --- Leak Protection Profiles 1-8 ---

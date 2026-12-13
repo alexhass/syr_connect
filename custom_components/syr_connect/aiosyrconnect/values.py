@@ -10,6 +10,7 @@ translates (`STA_VALUE_MAP`).
 from collections.abc import Mapping
 from datetime import UTC, datetime, time, timedelta, tzinfo
 import ipaddress
+import json
 import logging
 import re
 from typing import Any, Final
@@ -865,6 +866,29 @@ def parse_alarm_memory(value: SyrConnectStatusValue) -> SyrConnectStatusValue:
     if isinstance(value, str) and value.startswith("Alarms:"):
         return value.removeprefix("Alarms:").lstrip()
     return value
+
+
+def parse_floor_sensor_serials(value: SyrConnectStatusValue) -> list[str] | None:
+    """Paired floor sensors (getFSL): the serial numbers of the SafeFloor sensors.
+
+    Formats:
+    - JSON API: [{"SN": "987654321"}] -> ["987654321"], [] -> []
+    - Text with the same JSON: '[{"SN":"987654321"}]' -> ["987654321"], "[]" -> []
+    - Anything else (no JSON list, an entry without "SN"): None
+    """
+    if isinstance(value, str):
+        try:
+            value = json.loads(value)
+        except ValueError:
+            return None
+    if not isinstance(value, list):
+        return None
+    serials: list[str] = []
+    for entry in value:
+        if not isinstance(entry, dict) or "SN" not in entry:
+            return None
+        serials.append(str(entry["SN"]))
+    return serials
 
 
 def get_battery_level(status: SyrConnectStatus) -> int | None:

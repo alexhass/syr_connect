@@ -1090,7 +1090,7 @@ Floor sensors (SafeFloor) are paired with a leak protection device by their 9-di
 | --- | --- | --- | --- | --- | --- |
 | getFSA / setFSA | "0" | | USER | | Setting it pairs the floor sensor with the given serial number. Reading it returns the pairing status: 0 = not paired, 1 = pairing in progress (30 s timeout), 2 = OK |
 | setFSC | "" | | USER | | Unpairs all floor sensors (write-only) |
-| getFSL | "[]"<br>[{&quot;SN&quot;:&quot;987654321&quot;},{&quot;SN&quot;:&quot;876543210&quot;}] | | USER | | Array (JSON) with serial numbers of the paired SafeFloor devices (Available on LEXplus10SL, Trio DFR/LS, SafeTech, SafeTech V4) |
+| getFSL | "[]"<br>[{&quot;SN&quot;:&quot;987654321&quot;},{&quot;SN&quot;:&quot;876543210&quot;}] | | USER | | Array (JSON) with serial numbers of the paired SafeFloor devices (Available on LEXplus10SL, Trio DFR/LS, SafeTech, SafeTech V4, TRIO Lock). The integration shows them as a sensor on the TRIO Lock |
 | setFSR | "123456789" | | USER | | Unpairs the floor sensor with the given serial number (write-only) |
 
 ### SafeFloor

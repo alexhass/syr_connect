@@ -236,6 +236,7 @@ The integration provides comprehensive monitoring of the devices:
 - Leak protection profiles 1–8 (volume limit, max duration, flow threshold, warning and buzzer flags)
 - Temporary deactivation timer
 - Leakage warning threshold (%)
+- Paired floor sensors (serial numbers, TRIO Lock Connect)
 
 #### Microleakage test (Trio DFR/LS, SafeTech, SafeTech+, TRIO Lock, SafeTech Lock)
 

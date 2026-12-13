@@ -236,6 +236,7 @@ L'intégration offre une surveillance complète des appareils :
 - Profils de protection contre les fuites 1–8 (limite de volume, durée maximale, seuil de débit, indicateurs d'avertissement et d'avertisseur)
 - Minuterie de désactivation temporaire
 - Seuil d'avertissement de fuite (%)
+- Capteurs de sol appairés (numéros de série, TRIO Lock Connect)
 
 #### Test de microfuite (Trio DFR/LS, SafeTech, SafeTech+, TRIO Lock, SafeTech Lock)
 

@@ -1295,6 +1295,12 @@
       "getfmt": {
         "name": "Duración máxima de llenado (llenado inicial)"
       },
+      "getfsl": {
+        "name": "Sensores de suelo emparejados",
+        "state": {
+          "none": "Ninguno"
+        }
+      },
       "getfvt": {
         "name": "Volumen máximo de llenado (llenado inicial)"
       },

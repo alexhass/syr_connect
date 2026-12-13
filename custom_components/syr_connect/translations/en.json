@@ -1295,6 +1295,12 @@
       "getfmt": {
         "name": "Maximum filling duration (initial filling)"
       },
+      "getfsl": {
+        "name": "Paired floor sensors",
+        "state": {
+          "none": "None"
+        }
+      },
       "getfvt": {
         "name": "Maximum filling volume (initial filling)"
       },

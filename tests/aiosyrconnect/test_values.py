@@ -47,6 +47,7 @@ from custom_components.syr_connect.aiosyrconnect.values import (
     parse_dbd_value,
     parse_dom_value,
     parse_float,
+    parse_floor_sensor_serials,
     parse_hygiene_module_value,
     parse_int,
     parse_lar_value,
@@ -750,6 +751,29 @@ def test_parse_alarm_memory(
 ) -> None:
     """The alarm memory loses its "Alarms:" prefix, the "->" stays."""
     assert parse_alarm_memory(value) == expected
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        ([{"SN": "987654321"}], ["987654321"]),
+        ([{"SN": "987654321"}, {"SN": 876543210}], ["987654321", "876543210"]),
+        ([], []),
+        ('[{"SN":"987654321"}]', ["987654321"]),
+        ("[]", []),
+        ("", None),
+        ("abc", None),
+        ({"SN": "987654321"}, None),
+        (None, None),
+        ([{"ID": "987654321"}], None),
+        (["987654321"], None),
+    ],
+)
+def test_parse_floor_sensor_serials(
+    value: SyrConnectStatusValue, expected: list[str] | None
+) -> None:
+    """The paired floor sensors (getFSL) give their serial numbers, any other format None."""
+    assert parse_floor_sensor_serials(value) == expected
 
 
 @pytest.mark.parametrize(

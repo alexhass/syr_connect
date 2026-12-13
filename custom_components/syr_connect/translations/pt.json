@@ -1295,6 +1295,12 @@
       "getfmt": {
         "name": "Duração máxima de enchimento (enchimento inicial)"
       },
+      "getfsl": {
+        "name": "Sensores de pavimento emparelhados",
+        "state": {
+          "none": "Nenhum"
+        }
+      },
       "getfvt": {
         "name": "Volume máximo de enchimento (enchimento inicial)"
       },

@@ -236,6 +236,7 @@ Integracja zapewnia kompleksowe monitorowanie urządzeń:
 - Profile ochrony przed wyciekiem 1–8 (limit objętości, maksymalny czas, próg przepływu, flagi ostrzeżenia i brzęczyka)
 - Licznik czasowego wyłączenia
 - Próg ostrzeżenia o wycieku (%)
+- Sparowane czujniki podłogowe (numery seryjne, TRIO Lock Connect)
 
 #### Test mikroprzecieku (Trio DFR/LS, SafeTech, SafeTech+, TRIO Lock, SafeTech Lock)
 

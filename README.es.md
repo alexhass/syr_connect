@@ -236,6 +236,7 @@ La integración ofrece una supervisión completa de los dispositivos:
 - Perfiles de protección contra fugas 1–8 (límite de volumen, duración máxima, umbral de caudal, indicadores de advertencia y de zumbador)
 - Temporizador de desactivación temporal
 - Umbral de advertencia de fuga (%)
+- Sensores de suelo emparejados (números de serie, TRIO Lock Connect)
 
 #### Prueba de microfugas (Trio DFR/LS, SafeTech, SafeTech+, TRIO Lock, SafeTech Lock)
 

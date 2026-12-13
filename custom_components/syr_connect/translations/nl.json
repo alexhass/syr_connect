@@ -1295,6 +1295,12 @@
       "getfmt": {
         "name": "Maximale vulduur (eerste vulling)"
       },
+      "getfsl": {
+        "name": "Gekoppelde vloersensoren",
+        "state": {
+          "none": "Geen"
+        }
+      },
       "getfvt": {
         "name": "Maximaal vulvolume (eerste vulling)"
       },

@@ -1295,6 +1295,12 @@
       "getfmt": {
         "name": "Maksymalny czas napełniania (pierwsze napełnienie)"
       },
+      "getfsl": {
+        "name": "Sparowane czujniki podłogowe",
+        "state": {
+          "none": "Brak"
+        }
+      },
       "getfvt": {
         "name": "Maksymalna objętość napełniania (pierwsze napełnienie)"
       },

@@ -222,6 +222,21 @@ async def test_async_setup_entry_creates_valve_for_triolock_real_fixture(
     assert len(entities) == 1
 
 
+def test_triolock_sensor_of_the_paired_floor_sensors(
+    hass: HomeAssistant, create_mock_coordinator: Callable[..., MagicMock]
+) -> None:
+    """The real JSON fixture lists one paired floor sensor (getFSL) by its serial number."""
+    device = _device(_json_status())
+    coordinator = create_mock_coordinator({"devices": [device]})
+
+    sensors = {
+        getattr(entity, "_sensor_key", None): entity
+        for entity in sensor_module._build_device_sensors(hass, coordinator, device)
+    }
+
+    assert sensors["getFSL"].native_value == "987654321"
+
+
 def test_triolock_selects_of_the_active_profiles(
     create_mock_coordinator: Callable[..., MagicMock],
 ) -> None:

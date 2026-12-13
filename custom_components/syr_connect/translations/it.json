@@ -1295,6 +1295,12 @@
       "getfmt": {
         "name": "Durata massima di riempimento (riempimento iniziale)"
       },
+      "getfsl": {
+        "name": "Sensori del pavimento associati",
+        "state": {
+          "none": "Nessuno"
+        }
+      },
       "getfvt": {
         "name": "Volume massimo di riempimento (riempimento iniziale)"
       },

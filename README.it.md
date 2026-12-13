@@ -236,6 +236,7 @@ L'integrazione offre un monitoraggio completo dei dispositivi:
 - Profili di protezione perdite 1–8 (limite di volume, durata massima, soglia di portata, indicatori di avviso e cicalino)
 - Timer di disattivazione temporanea
 - Soglia di avviso perdita (%)
+- Sensori del pavimento associati (numeri di serie, TRIO Lock Connect)
 
 #### Test di microperdita (Trio DFR/LS, SafeTech, SafeTech+, TRIO Lock, SafeTech Lock)
 
