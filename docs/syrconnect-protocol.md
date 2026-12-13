@@ -1626,6 +1626,7 @@ Model: SYR TRIO Lock Connect (dkv=506, getDFM=5), firmware `MuCo V.2.24`, local 
 | setDMA | ✓ | 1 and 2 |
 | setDRP | ✓ | 1 and 2 |
 | setDTT | ✓ | `HH:MM`, also a time that is no full hour ("03:30") |
+| setFSA | ✓ | The serial number of a SafeFloor that was awake at that moment; the device answers `OK` and getFSL lists the serial number afterwards. getFSA answers HTTP 400 |
 | setLWT | ✓ | 85 and 90 |
 | setNMT | ✓ | 30 and 60 |
 | setNPT | ✓ | 30 and 31 |
