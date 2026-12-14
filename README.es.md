@@ -184,7 +184,7 @@ Otros dispositivos también son de interés, pero puede que haya que integrarlos
 
 ### Dispositivos no compatibles
 
-- Dispositivos SYR Oceanic Limex SMART COMPACT/MINI/MAXI. Estos dispositivos utilizan otro portal en la nube (`i-lexconnect.com`) en lugar del servicio en la nube SYR Connect. Son dispositivos Husty SaoCal con otra marca.
+- Dispositivos SYR Oceanic Limex SMART COMPACT/MINI/MAXI. Estos dispositivos Husty SaoCal con otra marca utilizan su propio portal en la nube (`i-lexconnect.com`) en lugar del servicio en la nube SYR Connect. Son compatibles con la integración [ilexconnect-hacs](https://github.com/kimme1024/ilexconnect-hacs).
 - Dispositivos Husty SaoCal. Véase [husty_integration_home_assistant](https://github.com/trafopowielacz/husty_integration_home_assistant).
 
 ### Funcionalidad compatible

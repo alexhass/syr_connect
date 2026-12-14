@@ -184,7 +184,7 @@ Inne urządzenia również są interesujące, ale mogą wymagać integracji lub 
 
 ### Nieobsługiwane urządzenia
 
-- Urządzenia SYR Oceanic Limex SMART COMPACT/MINI/MAXI. Te urządzenia korzystają z innego portalu w chmurze (`i-lexconnect.com`) zamiast usługi w chmurze SYR Connect. Są to urządzenia Husty SaoCal sprzedawane pod inną marką.
+- Urządzenia SYR Oceanic Limex SMART COMPACT/MINI/MAXI. Te urządzenia Husty SaoCal sprzedawane pod inną marką korzystają z własnego portalu w chmurze (`i-lexconnect.com`) zamiast usługi w chmurze SYR Connect. Są one obsługiwane przez integrację [ilexconnect-hacs](https://github.com/kimme1024/ilexconnect-hacs).
 - Urządzenia Husty SaoCal. Zobacz [husty_integration_home_assistant](https://github.com/trafopowielacz/husty_integration_home_assistant).
 
 ### Obsługiwane funkcje
