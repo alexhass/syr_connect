@@ -184,7 +184,7 @@ D'autres appareils sont également intéressants, mais doivent éventuellement �
 
 ### Appareils non pris en charge
 
-- Appareils SYR Oceanic Limex SMART COMPACT/MINI/MAXI. Ces appareils utilisent un autre portail cloud (`i-lexconnect.com`) au lieu du service cloud SYR Connect. Il s'agit d'appareils Husty SaoCal vendus sous une autre marque.
+- Appareils SYR Oceanic Limex SMART COMPACT/MINI/MAXI. Ces appareils Husty SaoCal vendus sous une autre marque utilisent leur propre portail cloud (`i-lexconnect.com`) au lieu du service cloud SYR Connect. Ils sont pris en charge par l'intégration [ilexconnect-hacs](https://github.com/kimme1024/ilexconnect-hacs).
 - Appareils Husty SaoCal. Voir [husty_integration_home_assistant](https://github.com/trafopowielacz/husty_integration_home_assistant).
 
 ### Fonctionnalités prises en charge
