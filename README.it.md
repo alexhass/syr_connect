@@ -236,6 +236,7 @@ L'integrazione offre un monitoraggio completo dei dispositivi:
 - Profili di protezione perdite 1–8 (limite di volume, durata massima, soglia di portata, indicatori di avviso e cicalino)
 - Timer di disattivazione temporanea
 - Soglia di avviso perdita (%)
+- Sensori del pavimento associati (numeri di serie, TRIO Lock Connect)
 
 #### Test di microperdita (Trio DFR/LS, SafeTech, SafeTech+, TRIO Lock, SafeTech Lock)
 
@@ -296,6 +297,8 @@ L'integrazione offre un monitoraggio completo dei dispositivi:
 #### Interruttori
 
 - **Cicalino in caso di allarme**: Attivare o disattivare il cicalino in caso di allarme.
+- **Monitoraggio sensore del pavimento**: Attivare o disattivare il monitoraggio dei sensori del pavimento (TRIO Lock Connect).
+- **Test di microperdita**, **Avviso perdita**, **Cicalino** (per profilo): Attivare o disattivare il test di microperdita, l'avviso perdita e il cicalino di ogni profilo di protezione perdite attivo (TRIO Lock Connect).
 - **Consenti cambio profilo sul dispositivo**: Consentire o bloccare il cambio del profilo protezione perdite con il tasto sul dispositivo.
 - **Modalità di riempimento**: Attivare o disattivare il riempimento automatico (CLEAR PRO FILL All-in-One, AC All-in-One 3228 Connect, AC 3200 Connect e i suoi dispositivi identici di altri marchi, All-in-One+).
 - **Riempimento iniziale**: Avviare o arrestare il riempimento iniziale (CLEAR PRO FILL All-in-One, AC All-in-One 3228 Connect, AC 3200 Connect e i suoi dispositivi identici di altri marchi, All-in-One+).
@@ -321,6 +324,8 @@ L'integrazione offre un monitoraggio completo dei dispositivi:
 - **Dosaggio** (NeoDos Connect): Dimensione della tanica, liquido di dosaggio e modalità di funzionamento.
 - **Controlavaggio** (controlavaggio automatico RSA): Intervallo di controlavaggio e intervallo promemoria controlavaggio (1–365 giorni).
 - **Protezione perdite** (Safe-T+): Livello di protezione perdite in presenza e in assenza (un livello in assenza attiva il profilo di assenza, «Disattivato» torna al profilo di presenza), tempo perdita e disattivazione temporanea della protezione perdite.
+- **Protezione perdite** (TRIO Lock Connect): Soglia perdita volume, tempo protezione perdite, soglia perdita flusso e tempo di ritorno al profilo Presente di ogni profilo di protezione perdite attivo («0» disattiva una soglia o il ritorno), soglia di avviso perdita, durata allarme, disattivazione temporanea della protezione perdite, tempo al test automatico della valvola e tempo all'allarme del sensore di flusso.
+- **Test di microperdita** (TRIO Lock Connect): Modalità di allarme (avviso o allarme), intervallo del test (quotidiano, settimanale o mensile) e ora del test (intervalli di 15 minuti).
 
 #### Controllo della valvola
 

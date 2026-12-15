@@ -83,11 +83,20 @@
       "getcwl": {
         "default": "mdi:gauge-low"
       },
+      "getdma": {
+        "default": "mdi:alert-circle-outline"
+      },
       "getdmo": {
         "default": "mdi:cog-outline"
       },
+      "getdrp": {
+        "default": "mdi:calendar-clock"
+      },
       "getdsl": {
         "default": "mdi:flask-outline"
+      },
+      "getdtt": {
+        "default": "mdi:clock-outline"
       },
       "getf2t": {
         "default": "mdi:timer-outline"
@@ -122,6 +131,9 @@
       "getlot": {
         "default": "mdi:flash"
       },
+      "getlwt": {
+        "default": "mdi:water-alert"
+      },
       "getmih": {
         "default": "mdi:water-percent"
       },
@@ -137,14 +149,116 @@
       "getmxt": {
         "default": "mdi:thermometer-high"
       },
+      "getnmt": {
+        "default": "mdi:calendar-clock"
+      },
+      "getnpt": {
+        "default": "mdi:calendar-alert"
+      },
       "getohw": {
         "default": "mdi:water-percent"
       },
       "getowh": {
         "default": "mdi:water-percent"
       },
+      "getpf1": {
+        "default": "mdi:water-alert"
+      },
+      "getpf2": {
+        "default": "mdi:water-alert"
+      },
+      "getpf3": {
+        "default": "mdi:water-alert"
+      },
+      "getpf4": {
+        "default": "mdi:water-alert"
+      },
+      "getpf5": {
+        "default": "mdi:water-alert"
+      },
+      "getpf6": {
+        "default": "mdi:water-alert"
+      },
+      "getpf7": {
+        "default": "mdi:water-alert"
+      },
+      "getpf8": {
+        "default": "mdi:water-alert"
+      },
+      "getpr1": {
+        "default": "mdi:clock-outline"
+      },
+      "getpr2": {
+        "default": "mdi:clock-outline"
+      },
+      "getpr3": {
+        "default": "mdi:clock-outline"
+      },
+      "getpr4": {
+        "default": "mdi:clock-outline"
+      },
+      "getpr5": {
+        "default": "mdi:clock-outline"
+      },
+      "getpr6": {
+        "default": "mdi:clock-outline"
+      },
+      "getpr7": {
+        "default": "mdi:clock-outline"
+      },
+      "getpr8": {
+        "default": "mdi:clock-outline"
+      },
       "getprf": {
         "default": "mdi:account"
+      },
+      "getpt1": {
+        "default": "mdi:timer-outline"
+      },
+      "getpt2": {
+        "default": "mdi:timer-outline"
+      },
+      "getpt3": {
+        "default": "mdi:timer-outline"
+      },
+      "getpt4": {
+        "default": "mdi:timer-outline"
+      },
+      "getpt5": {
+        "default": "mdi:timer-outline"
+      },
+      "getpt6": {
+        "default": "mdi:timer-outline"
+      },
+      "getpt7": {
+        "default": "mdi:timer-outline"
+      },
+      "getpt8": {
+        "default": "mdi:timer-outline"
+      },
+      "getpv1": {
+        "default": "mdi:gauge"
+      },
+      "getpv2": {
+        "default": "mdi:gauge"
+      },
+      "getpv3": {
+        "default": "mdi:gauge"
+      },
+      "getpv4": {
+        "default": "mdi:gauge"
+      },
+      "getpv5": {
+        "default": "mdi:gauge"
+      },
+      "getpv6": {
+        "default": "mdi:gauge"
+      },
+      "getpv7": {
+        "default": "mdi:gauge"
+      },
+      "getpv8": {
+        "default": "mdi:gauge"
       },
       "getrcd": {
         "default": "mdi:calendar-sync"
@@ -455,6 +569,9 @@
       },
       "getfmt": {
         "default": "mdi:timer-sand"
+      },
+      "getfsl": {
+        "default": "mdi:home-flood"
       },
       "getfvt": {
         "default": "mdi:cup-water"
@@ -1053,6 +1170,9 @@
       "getbpb": {
         "default": "mdi:gesture-tap-button"
       },
+      "getbsa": {
+        "default": "mdi:home-flood"
+      },
       "getbuz": {
         "default": "mdi:volume-high"
       },
@@ -1073,6 +1193,78 @@
       },
       "getmfl": {
         "default": "mdi:hand-water"
+      },
+      "getpb1": {
+        "default": "mdi:bell-alert"
+      },
+      "getpb2": {
+        "default": "mdi:bell-alert"
+      },
+      "getpb3": {
+        "default": "mdi:bell-alert"
+      },
+      "getpb4": {
+        "default": "mdi:bell-alert"
+      },
+      "getpb5": {
+        "default": "mdi:bell-alert"
+      },
+      "getpb6": {
+        "default": "mdi:bell-alert"
+      },
+      "getpb7": {
+        "default": "mdi:bell-alert"
+      },
+      "getpb8": {
+        "default": "mdi:bell-alert"
+      },
+      "getpm1": {
+        "default": "mdi:pipe-leak"
+      },
+      "getpm2": {
+        "default": "mdi:pipe-leak"
+      },
+      "getpm3": {
+        "default": "mdi:pipe-leak"
+      },
+      "getpm4": {
+        "default": "mdi:pipe-leak"
+      },
+      "getpm5": {
+        "default": "mdi:pipe-leak"
+      },
+      "getpm6": {
+        "default": "mdi:pipe-leak"
+      },
+      "getpm7": {
+        "default": "mdi:pipe-leak"
+      },
+      "getpm8": {
+        "default": "mdi:pipe-leak"
+      },
+      "getpw1": {
+        "default": "mdi:alert"
+      },
+      "getpw2": {
+        "default": "mdi:alert"
+      },
+      "getpw3": {
+        "default": "mdi:alert"
+      },
+      "getpw4": {
+        "default": "mdi:alert"
+      },
+      "getpw5": {
+        "default": "mdi:alert"
+      },
+      "getpw6": {
+        "default": "mdi:alert"
+      },
+      "getpw7": {
+        "default": "mdi:alert"
+      },
+      "getpw8": {
+        "default": "mdi:alert"
       },
       "getssa": {
         "default": "mdi:autorenew"

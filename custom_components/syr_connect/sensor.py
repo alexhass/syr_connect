@@ -60,6 +60,7 @@ from .aiosyrconnect import (
     parse_dbd_value,
     parse_dom_value,
     parse_float,
+    parse_floor_sensor_serials,
     parse_hygiene_module_value,
     parse_int,
     parse_lar_value,
@@ -260,6 +261,16 @@ def _value_dtt(
         hour=utc_time.hour, minute=utc_time.minute, second=0, microsecond=0
     )
     return dt_util.as_local(today).strftime("%H:%M")
+
+
+def _value_fsl(
+    sensor: SyrConnectSensor, status: SyrConnectStatus, value: SyrConnectStatusValue
+) -> Any:
+    """Paired floor sensors (getFSL): their serial numbers, "none" without any."""
+    serials = parse_floor_sensor_serials(value)
+    if serials is None:
+        return None
+    return ", ".join(serials) if serials else "none"
 
 
 def _value_iwh(
@@ -1115,6 +1126,11 @@ _SYR_CONNECT_SENSOR_TYPES: tuple[SyrConnectSensorEntityDescription, ...] = (
         entity_registry_enabled_default=False,
     ),
     # --- Leak Protection (LEXplus10SL / Trio DFR/LS) ---
+    SyrConnectSensorEntityDescription(
+        key="getFSL",  # Paired floor sensors (SafeFloor): serial numbers
+        entity_category=EntityCategory.DIAGNOSTIC,
+        value_fn=_value_fsl,
+    ),
     SyrConnectSensorEntityDescription(
         key="getLE",  # Leak protection volume limit - present profile (l)
         native_unit_of_measurement=UnitOfVolume.LITERS,
@@ -2323,6 +2339,10 @@ def _is_sensor_wanted(
     if value_rule is not None and not value_rule(parse_float(value)):
         return False
 
+    # A list (getFSL of the local JSON API) needs a value_fn that turns it into text
+    if isinstance(value, list):
+        description = _SYR_CONNECT_SENSOR_DESCRIPTIONS.get(key)
+        return description is not None and description.value_fn is not None
     return isinstance(value, int | float | str)
 
 
