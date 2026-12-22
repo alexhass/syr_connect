@@ -236,6 +236,7 @@ Die Integration bietet eine umfangreiche Überwachung der Geräte:
 - Leckageschutz-Profile 1–8 (Volumenlimit, maximale Dauer, Durchflussschwelle, Warn- und Signalton-Flags)
 - Timer für temporäre Deaktivierung
 - Leckage-Warnschwellwert (%)
+- Gekoppelte Bodensensoren (Seriennummern, TRIO Lock Connect)
 
 #### Mikroleckage-Test (Trio DFR/LS, SafeTech, SafeTech+, TRIO Lock, SafeTech Lock)
 
@@ -296,6 +297,8 @@ Die Integration bietet eine umfangreiche Überwachung der Geräte:
 #### Schalter
 
 - **Signalton bei Alarm**: Signalton bei Alarm aktivieren oder deaktivieren.
+- **Bodensensor-Überwachung**: Überwachung der Bodensensoren aktivieren oder deaktivieren (TRIO Lock Connect).
+- **Mikroleckage-Test**, **Leckagewarnung**, **Summer** (je Profil): Mikroleckage-Test, Leckagewarnung und Summer jedes aktiven Leckageschutz-Profils aktivieren oder deaktivieren (TRIO Lock Connect).
 - **Profilwechsel am Gerät erlauben**: Wechsel des Leckageschutz-Profils mit der Taste am Gerät erlauben oder sperren.
 - **Füllmodus**: Automatische Befüllung aktivieren oder deaktivieren (CLEAR PRO FILL All-in-One, AC All-in-One 3228 Connect, AC 3200 Connect und baugleiche Geräte anderer Marken, All-in-One+).
 - **Erstbefüllung**: Erstbefüllung starten oder beenden (CLEAR PRO FILL All-in-One, AC All-in-One 3228 Connect, AC 3200 Connect und baugleiche Geräte anderer Marken, All-in-One+).
@@ -321,6 +324,8 @@ Die Integration bietet eine umfangreiche Überwachung der Geräte:
 - **Dosierung** (NeoDos Connect): Gebindegröße, Dosiermittel und Betriebsart.
 - **Rückspülung** (Rückspülautomatik RSA): Rückspülintervall und Rückspülerinnerungsintervall (1–365 Tage).
 - **Leckageschutz** (Safe-T+): Leckageschutz-Stufe bei Anwesenheit und bei Abwesenheit (eine Stufe bei Abwesenheit schaltet auf das Abwesenheitsprofil, „Aus“ zurück auf das Anwesenheitsprofil), Zeitleckage und vorübergehendes Deaktivieren des Leckageschutzes.
+- **Leckageschutz** (TRIO Lock Connect): Volumenleckageschwellwert, Leckageschutzzeit, Durchflussleckage-Schwellwert und Rückkehrzeit zum Anwesend-Profil jedes aktiven Leckageschutz-Profils („0“ deaktiviert einen Schwellwert oder die Rückkehr), Leckage-Warnschwellwert, Alarmdauer, vorübergehendes Deaktivieren des Leckageschutzes, Zeit bis zum Ventilselbsttest und Zeit bis zum Durchflusssensor-Alarm.
+- **Mikroleckage-Test** (TRIO Lock Connect): Alarmmodus (Warnung oder Alarm), Test-Intervall (täglich, wöchentlich oder monatlich) und Test-Zeit (15-Minuten-Intervalle).
 
 #### Ventilsteuerung
 
