@@ -1090,7 +1090,7 @@ Floor sensors (SafeFloor) are paired with a leak protection device by their 9-di
 | --- | --- | --- | --- | --- | --- |
 | getFSA / setFSA | "0" | | USER | | Setting it pairs the floor sensor with the given serial number. Reading it returns the pairing status: 0 = not paired, 1 = pairing in progress (30 s timeout), 2 = OK |
 | setFSC | "" | | USER | | Unpairs all floor sensors (write-only) |
-| getFSL | "[]"<br>[{&quot;SN&quot;:&quot;987654321&quot;},{&quot;SN&quot;:&quot;876543210&quot;}] | | USER | | Array (JSON) with serial numbers of the paired SafeFloor devices (Available on LEXplus10SL, Trio DFR/LS, SafeTech, SafeTech V4) |
+| getFSL | "[]"<br>[{&quot;SN&quot;:&quot;987654321&quot;},{&quot;SN&quot;:&quot;876543210&quot;}] | | USER | | Array (JSON) with serial numbers of the paired SafeFloor devices (Available on LEXplus10SL, Trio DFR/LS, SafeTech, SafeTech V4, TRIO Lock). The integration shows them as a sensor on the TRIO Lock |
 | setFSR | "123456789" | | USER | | Unpairs the floor sensor with the given serial number (write-only) |
 
 ### SafeFloor
@@ -1336,7 +1336,7 @@ The app has no own view for the Inliner-HWA 3300 (dk 25, dkv 26). It shows the s
 
 ### Access levels
 
-Some commands require a higher access level. Access levels exist on the local JSON API of devices with dk < 1100 only. The local JSON API is logged in with `setADM(2)f` before `/get/all` (`GET /set/ADM/(2)f`).
+Some commands require a higher access level. Access levels exist on the local JSON API of devices with dk < 1100 only. The local JSON API is logged in with `setADM(2)f` before `/get/all` (`GET /set/ADM/(2)f`). The TRIO Lock Connect (dk 1506, firmware `MuCo V.2.24`) has no ADM login (HTTP 404), but answers getT2 and get71 with HTTP 401.
 
 | Property | Example | Unit | Access level | Default | Description |
 | --- | --- | --- | --- | --- | --- |
@@ -1611,6 +1611,41 @@ Model: Syr RSA (dkv=506, getDFM=4).
 | getRSE / setRSE | "30" | days | Backwash reminder interval. Value range: 1–365 |
 | getSSA / setSSA | "1" | | Enable/disable automatic backwash: 0=Disabled, 1=Enabled |
 | getSSE / setSSE | "1" | | Enable/disable backwash reminder: 0=Disabled, 1=Enabled |
+
+#### Setters confirmed on a TRIO Lock Connect
+
+Model: SYR TRIO Lock Connect (dkv=506, getDFM=5), firmware `MuCo V.2.24`, local JSON API. Every setter marked ✓ was changed with its set command, read back with its get command and restored. The device was installed, but not yet connected to the water supply (0 bar): a command that needs water pressure may behave differently in operation. The device answers errors with an HTTP status instead of `MIMA` and `NSC`, see issue 13 in [known_issues_json_api.md](known_issues_json_api.md).
+
+| Property | Result | Remark |
+| --- | --- | --- |
+| setAB | ✓ | `true` closes the valve; getVLV reports 10 within a minute (already offered) |
+| setALD | ✓ | 300 and 600 s |
+| setBPB | X | HTTP 404, also for getBPB: the device does not know the command |
+| setBSA | ✓ | true/false |
+| setDEX | ? | HTTP 400 for `true` while the device was not connected to the water supply |
+| setDMA | ✓ | 1 and 2 |
+| setDRP | ✓ | 1 and 2 |
+| setDTT | ✓ | `HH:MM`, also a time that is no full hour ("03:30") |
+| setFSA | ✓ | The serial number of a SafeFloor that was awake at that moment; the device answers `OK` and getFSL lists the serial number afterwards. getFSA answers HTTP 400 |
+| setLWT | ✓ | 85 and 90 |
+| setNMT | ✓ | 30 and 60 |
+| setNPT | ✓ | 30 and 31 |
+| setPA3 | ✓ | true/false; getPRN follows the active profiles (3 while profile 3 was active) |
+| setPB2, setPM2, setPW2 | ✓ | true/false |
+| setPF1 | ✓ | 0–5000; 5001 is refused (HTTP 400) |
+| setPN3 | ✓ | A name; `/set/pn3/` without a value clears it |
+| setPR2 | ✓ | 1 and 2 |
+| setPRN | X | HTTP 400: the number of profiles cannot be set |
+| setPT1 | ✓ | 0–1500; 1501 is refused (HTTP 400) |
+| setPV1 | ✓ | 0–9000; 9001 is refused (HTTP 400) |
+| setRSE, setSSE | ✓ | The device takes the backwash reminder (60 and 61 days, 0 and 1), although the validity matrix does not list it for the TRIO Lock |
+| setSLD | ? | HTTP 400 for `true` while the device was not connected to the water supply |
+| setSLP | ✓ | 1 starts the self-learning phase (getSLE counts down from 86400), 0 ends it |
+| setTMP | ✓ | 120 s; getTMP then reports the remaining time, 0 reactivates the leak protection |
+
+Only written back with their current value, which the device accepted: setAPT, setBMA, setBMI, setBUZ, setCEN, setCNF, setCNL, setDBD, setDBT, setDCM, setDOM, setDPL, setDST, setDTC, setDTX, setEMR, setETV, setIDS, setLNG, setMPR, setPRF, setRCP, setRSA, setRSD, setSMF, setSLO, setSOF, setSRO, setSSA, setTMZ, setTPR, setUNI, setWAD, setWAH, setWNS and setWTI, and setALA, setNOT and setWRN with 255.
+
+getT2 and get71 need a higher access level (HTTP 401), which this firmware has no login for: `/set/ADM/(2)f` answers HTTP 404.
 
 ### Sensors & Status Values
 

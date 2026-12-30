@@ -226,6 +226,13 @@
       "getcwl": {
         "name": "Próg ostrzeżenia o pozostałej pojemności"
       },
+      "getdma": {
+        "name": "Tryb alarmu mikroprzecieku",
+        "state": {
+          "1": "Ostrzeżenie",
+          "2": "Alarm"
+        }
+      },
       "getdmo": {
         "name": "Tryb pracy",
         "state": {
@@ -235,12 +242,23 @@
           "3": "Niski"
         }
       },
+      "getdrp": {
+        "name": "Interwał testu mikroprzecieku",
+        "state": {
+          "1": "Codziennie",
+          "2": "Co tydzień",
+          "3": "Co miesiąc"
+        }
+      },
       "getdsl": {
         "name": "Środek dozujący",
         "state": {
           "1": "Środek dozujący 1",
           "2": "Środek dozujący 2"
         }
+      },
+      "getdtt": {
+        "name": "Czas testu mikroprzecieku"
       },
       "getf2t": {
         "name": "Maksymalny czas płukania"
@@ -281,6 +299,9 @@
       },
       "getlot": {
         "name": "Maksymalna przewodność wyjściowa"
+      },
+      "getlwt": {
+        "name": "Próg ostrzeżenia o wycieku"
       },
       "getmih": {
         "name": "Wilgotność (minimalna)",
@@ -478,11 +499,65 @@
           "off": "Wyłączony"
         }
       },
+      "getnmt": {
+        "name": "Czas do autotestu zaworu"
+      },
+      "getnpt": {
+        "name": "Czas do alarmu czujnika przepływu"
+      },
       "getohw": {
         "name": "Twardość wody zmiękczonej"
       },
       "getowh": {
         "name": "Twardość wody zmiękczonej"
+      },
+      "getpf1": {
+        "name": "Próg przepływu wycieku 1"
+      },
+      "getpf2": {
+        "name": "Próg przepływu wycieku 2"
+      },
+      "getpf3": {
+        "name": "Próg przepływu wycieku 3"
+      },
+      "getpf4": {
+        "name": "Próg przepływu wycieku 4"
+      },
+      "getpf5": {
+        "name": "Próg przepływu wycieku 5"
+      },
+      "getpf6": {
+        "name": "Próg przepływu wycieku 6"
+      },
+      "getpf7": {
+        "name": "Próg przepływu wycieku 7"
+      },
+      "getpf8": {
+        "name": "Próg przepływu wycieku 8"
+      },
+      "getpr1": {
+        "name": "Czas powrotu do profilu Obecny (profil 1)"
+      },
+      "getpr2": {
+        "name": "Czas powrotu do profilu Obecny (profil 2)"
+      },
+      "getpr3": {
+        "name": "Czas powrotu do profilu Obecny (profil 3)"
+      },
+      "getpr4": {
+        "name": "Czas powrotu do profilu Obecny (profil 4)"
+      },
+      "getpr5": {
+        "name": "Czas powrotu do profilu Obecny (profil 5)"
+      },
+      "getpr6": {
+        "name": "Czas powrotu do profilu Obecny (profil 6)"
+      },
+      "getpr7": {
+        "name": "Czas powrotu do profilu Obecny (profil 7)"
+      },
+      "getpr8": {
+        "name": "Czas powrotu do profilu Obecny (profil 8)"
       },
       "getprf": {
         "name": "Aktywny profil ochrony przed wyciekiem",
@@ -490,6 +565,54 @@
           "1": "Obecny",
           "2": "Nieobecny"
         }
+      },
+      "getpt1": {
+        "name": "Czas ochrony przed wyciekiem 1"
+      },
+      "getpt2": {
+        "name": "Czas ochrony przed wyciekiem 2"
+      },
+      "getpt3": {
+        "name": "Czas ochrony przed wyciekiem 3"
+      },
+      "getpt4": {
+        "name": "Czas ochrony przed wyciekiem 4"
+      },
+      "getpt5": {
+        "name": "Czas ochrony przed wyciekiem 5"
+      },
+      "getpt6": {
+        "name": "Czas ochrony przed wyciekiem 6"
+      },
+      "getpt7": {
+        "name": "Czas ochrony przed wyciekiem 7"
+      },
+      "getpt8": {
+        "name": "Czas ochrony przed wyciekiem 8"
+      },
+      "getpv1": {
+        "name": "Próg objętości wycieku 1"
+      },
+      "getpv2": {
+        "name": "Próg objętości wycieku 2"
+      },
+      "getpv3": {
+        "name": "Próg objętości wycieku 3"
+      },
+      "getpv4": {
+        "name": "Próg objętości wycieku 4"
+      },
+      "getpv5": {
+        "name": "Próg objętości wycieku 5"
+      },
+      "getpv6": {
+        "name": "Próg objętości wycieku 6"
+      },
+      "getpv7": {
+        "name": "Próg objętości wycieku 7"
+      },
+      "getpv8": {
+        "name": "Próg objętości wycieku 8"
       },
       "getrcd": {
         "name": "Okres napełniania",
@@ -1171,6 +1294,12 @@
       },
       "getfmt": {
         "name": "Maksymalny czas napełniania (pierwsze napełnienie)"
+      },
+      "getfsl": {
+        "name": "Sparowane czujniki podłogowe",
+        "state": {
+          "none": "Brak"
+        }
       },
       "getfvt": {
         "name": "Maksymalna objętość napełniania (pierwsze napełnienie)"
@@ -2016,6 +2145,9 @@
           "true": "Włączony"
         }
       },
+      "getbsa": {
+        "name": "Monitorowanie czujnika podłogowego"
+      },
       "getbuz": {
         "name": "Brzęczyk przy alarmie",
         "state": {
@@ -2044,6 +2176,78 @@
       },
       "getmfl": {
         "name": "Ręczne napełnianie"
+      },
+      "getpb1": {
+        "name": "Brzęczyk (profil 1)"
+      },
+      "getpb2": {
+        "name": "Brzęczyk (profil 2)"
+      },
+      "getpb3": {
+        "name": "Brzęczyk (profil 3)"
+      },
+      "getpb4": {
+        "name": "Brzęczyk (profil 4)"
+      },
+      "getpb5": {
+        "name": "Brzęczyk (profil 5)"
+      },
+      "getpb6": {
+        "name": "Brzęczyk (profil 6)"
+      },
+      "getpb7": {
+        "name": "Brzęczyk (profil 7)"
+      },
+      "getpb8": {
+        "name": "Brzęczyk (profil 8)"
+      },
+      "getpm1": {
+        "name": "Test mikroprzecieku (profil 1)"
+      },
+      "getpm2": {
+        "name": "Test mikroprzecieku (profil 2)"
+      },
+      "getpm3": {
+        "name": "Test mikroprzecieku (profil 3)"
+      },
+      "getpm4": {
+        "name": "Test mikroprzecieku (profil 4)"
+      },
+      "getpm5": {
+        "name": "Test mikroprzecieku (profil 5)"
+      },
+      "getpm6": {
+        "name": "Test mikroprzecieku (profil 6)"
+      },
+      "getpm7": {
+        "name": "Test mikroprzecieku (profil 7)"
+      },
+      "getpm8": {
+        "name": "Test mikroprzecieku (profil 8)"
+      },
+      "getpw1": {
+        "name": "Ostrzeżenie o wycieku (profil 1)"
+      },
+      "getpw2": {
+        "name": "Ostrzeżenie o wycieku (profil 2)"
+      },
+      "getpw3": {
+        "name": "Ostrzeżenie o wycieku (profil 3)"
+      },
+      "getpw4": {
+        "name": "Ostrzeżenie o wycieku (profil 4)"
+      },
+      "getpw5": {
+        "name": "Ostrzeżenie o wycieku (profil 5)"
+      },
+      "getpw6": {
+        "name": "Ostrzeżenie o wycieku (profil 6)"
+      },
+      "getpw7": {
+        "name": "Ostrzeżenie o wycieku (profil 7)"
+      },
+      "getpw8": {
+        "name": "Ostrzeżenie o wycieku (profil 8)"
       },
       "getssa": {
         "name": "Automatyczne płukanie zwrotne",

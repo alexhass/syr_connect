@@ -102,7 +102,7 @@ async def test_write_entities_only_from_the_device_file(
     selects = {_select_key(e) for e in _build_device_selects(coordinator, device)}
     switches = {
         e._sensor_key
-        for e in _build_device_switches(coordinator, device)
+        for e in _build_device_switches(hass, coordinator, device)
         if isinstance(e, SyrConnectBooleanSwitch)
     }
     buttons = {

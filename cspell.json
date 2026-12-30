@@ -19,6 +19,7 @@
     "CONTROLIC",
     "DITECH",
     "Doppelenthärtungsanlage",
+    "Durchflussleckage",
     "Einzelenthärtungsanlage",
     "Enthärtekapazität",
     "Entitäts",
@@ -37,6 +38,8 @@
     "Leckageschutz",
     "Leckageschutzes",
     "Leckageschutzmodul",
+    "Leckageschutzzeit",
+    "Leckagewarnung",
     "Leitfähigkeitsfaktor",
     "Leitfähigkeitssensor",
     "Limex",
@@ -70,6 +73,7 @@
     "Stopptemperatur",
     "syrconnectapp",
     "Triofilter",
+    "Volumenleckageschwellwert",
     "Zeitleckage"
   ]
 }

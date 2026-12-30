@@ -27,6 +27,8 @@ repository.
 - **All-in-One+ filling volumes:** The official documentation gives the filling volumes `getCFV` and `getLFV` and the last tapped volume `getLTV` in liters; the All-in-One+ reports them in milliliters. The cumulative refilled volume `getTRV` is in liters.
 - **All-in-One+ reports `getCNF` twice:** The `/get/all` answer of the All-in-One+ contains the key `getCNF` twice; JSON objects should not repeat a key.
 - **Optima T2 Dual reports `getAPT` and `getVER` twice:** The `/get/all` answer of the Optima T2 Dual (firmware `NSR.1.82`) contains the keys `getAPT` and `getVER` twice; JSON objects should not repeat a key.
+- **TRIO Lock Connect reports errors as HTTP status:** The TRIO Lock Connect (firmware `MuCo V.2.24`) answers a value outside the allowed range with HTTP 400 instead of `MIMA`, an unknown command with HTTP 404 instead of `NSC` and a protected command with HTTP 401.
+- **TRIO Lock Connect drops overlapping requests:** The web server of the TRIO Lock Connect (firmware `MuCo V.2.24`) cuts off the answers of requests that overlap and then refuses connections for about 12 seconds; under a longer load of a second client it stopped answering for about 9 minutes.
 
 ## Detailed deviations, impacts, and references
 
@@ -211,6 +213,29 @@ Actual (expected) device response:
   - Client: [custom_components/syr_connect/aiosyrconnect/json_api.py](custom_components/syr_connect/aiosyrconnect/json_api.py)
   - Fixture: [tests/fixtures/json/OptimaT2Dual_get_all.json](tests/fixtures/json/OptimaT2Dual_get_all.json)
 
+### 13. TRIO Lock Connect reports errors as HTTP status, not in the payload
+
+- Tentatively be considered a bug in current device firmware.
+- Description: The official documentation returns errors in the payload with HTTP 200: `NSC` for a command that does not exist and `MIMA` for a value outside the allowed range. The TRIO Lock Connect (firmware `MuCo V.2.24`) answers with an HTTP status and an empty body instead:
+  - HTTP 404 for a command it does not know, for example `/get/bpb`, `/set/bpb/1` and the ADM login `/set/ADM/(2)f` (see issues 2 and 6).
+  - HTTP 400 for a value outside the allowed range, for example `/set/pv1/9001` (documented range 0–9000), and for a command that cannot be used that way, for example `/set/prn/2` and `/get/fsa`. The documented commands `/set/dex/true` and `/set/sld/true` got HTTP 400 as well; the tested device was not connected to the water supply (0 bar), so it is open whether the device refuses them only in that state.
+  - HTTP 401 for a command that needs a higher access level, for example `/get/t2` and `/get/71`. The device has no ADM login to get it (HTTP 404).
+- Impact: A client that waits for `MIMA` or `NSC` in the payload never sees them; it gets an HTTP error.
+- Mitigation in this project: None needed. `_execute_http_get()` raises `SyrConnectHTTPError` for every HTTP error, and the entities report it as a failed write, as they do for `MIMA`. The selects only offer values within the documented range.
+- Evidence / references:
+  - Tested on a real TRIO Lock Connect (firmware `MuCo V.2.24`), see "Setters confirmed on a TRIO Lock Connect" in [syrconnect-protocol.md](syrconnect-protocol.md).
+  - Client: [custom_components/syr_connect/aiosyrconnect/json_api.py](custom_components/syr_connect/aiosyrconnect/json_api.py) (`_execute_http_get()`)
+
+### 14. TRIO Lock Connect drops overlapping requests
+
+- Tentatively be considered a bug in current device firmware.
+- Description: The web server of the TRIO Lock Connect (firmware `MuCo V.2.24`) does not serve two requests at the same time. While requests were sent every 2.5 seconds in addition to the poll of `/get/all` every 60 seconds, the answer of a request broke off three times within 90 seconds: the device sent the header with the `content-length` and closed the connection before or within the body (for example 2068 of 3417 bytes of `/get/all`). After that, it refused every connection for about 12 seconds. The device did not restart (`getNMS` and `getNPS` kept counting), and no setting was lost. With 8 seconds between the additional requests it became rare, but single polls still failed: what matters is that two requests overlap, not how many are sent. After about half an hour of such requests, the body of one answer was the text `AT+CIPBSDCLOSE=` instead of the JSON, and the web server then answered nothing for about 9 minutes, while the device still answered pings. It recovered without a restart.
+- Impact: A request that overlaps with the poll fails, and so does the poll. A set command whose answer is cut off was still applied by the device.
+- Mitigation in this project: None needed. A failed poll keeps the previous values (see the deliberate decisions in `AGENTS.md`), the platforms send their commands one after another (`PARALLEL_UPDATES = 1`), and the smallest update interval of the local API is 10 seconds, as SYR recommends. A second client of the same device (a script, another integration) collides with the poll sooner or later.
+- Evidence / references:
+  - Tested on a real TRIO Lock Connect (firmware `MuCo V.2.24`).
+  - Official API documentation, "Abfrageintervall": at least 10 seconds between two requests.
+
 ## Recommendations
 
 - Treat device responses as potentially non-conformant and normalize as needed (coerce numeric/boolean/string differences).
@@ -219,6 +244,8 @@ Actual (expected) device response:
 - Always send `get` and `set` commands lowercase only.
 - Use case-insensitive matching for `set` response keys.
 - Treat 404 from other endpoints as "no such command". (Trio defect)
+- Treat 400 from a set command as "value not accepted", like `MIMA`. (TRIO Lock defect)
+- Keep at least 10 seconds between two requests to the same device and never send two at the same time.
 
 ## Quick reproduction checklist
 

@@ -1,7 +1,7 @@
 """Select platform for SYR Connect (regeneration time wrapper)."""
 
 from collections.abc import Callable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import logging
 from typing import Any, override
 
@@ -11,12 +11,14 @@ from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.util import dt as dt_util
 
 from .aiosyrconnect import (
     CAS_VALUE_MAP,
     CRS_VALUE_MAP,
     FLUSHING_TEMPERATURE_GAP,
     FLUSHING_TEMPERATURE_RANGES,
+    LEAK_PROTECTION_PROFILES,
     SyrConnectError,
     SyrConnectStatus,
     build_cartridge_type_commands,
@@ -31,6 +33,7 @@ from .aiosyrconnect import (
     parse_int,
     parse_le_value,
     parse_lng_value,
+    parse_utc_time,
     round_hardness,
     set_command,
     to_float,
@@ -40,7 +43,11 @@ from .coordinator import SyrConnectConfigEntry, SyrConnectDataUpdateCoordinator
 from .data import SyrConnectDevice
 from .entity import SyrConnectEntity, async_add_device_entities
 from .helpers.device import get_device_model
-from .helpers.profile import get_cartridge_entity_keys, get_model_supported_keys
+from .helpers.profile import (
+    get_cartridge_entity_keys,
+    get_inactive_profile_keys,
+    get_model_supported_keys,
+)
 from .helpers.registry import find_entity_id, registry_cleanup
 from .models import SyrConnectModel
 from .sensor import _SYR_CONNECT_SENSOR_DESCRIPTIONS
@@ -54,6 +61,33 @@ PARALLEL_UPDATES = 1
 @dataclass(frozen=True, kw_only=True)
 class SyrConnectSelectEntityDescription(SelectEntityDescription):
     """Describes a SYR Connect select; `key` is the status key (e.g. "getRMN")."""
+
+
+# Settings of the leak protection profiles 1-8 that are selects: key without the number
+# of the profile
+_SYR_CONNECT_SELECT_PROFILE_KEYS = (
+    "getPF",
+    "getPR",
+    "getPT",
+    "getPV",
+)
+
+
+def _profile_descriptions(
+    template: SyrConnectSelectEntityDescription,
+) -> tuple[SyrConnectSelectEntityDescription, ...]:
+    """Return the descriptions of one setting of the leak protection profiles 1-8.
+
+    The eight profiles have the same settings, with the profile number appended to
+    the key: getPV1-getPV8, getPT1-getPT8, ...
+
+    Args:
+        template: Description of the setting; its key is the key without the number
+    """
+    return tuple(
+        replace(template, key=f"{template.key}{number}")
+        for number in LEAK_PROTECTION_PROFILES
+    )
 
 
 # Descriptions of all selects. Which ones a device gets is decided in select.py
@@ -241,6 +275,57 @@ _SYR_CONNECT_SELECT_TYPES: tuple[SyrConnectSelectEntityDescription, ...] = (
     ),
     SyrConnectSelectEntityDescription(
         key="getUL",  # Leak protection volume limit while absent (0=off, 1-10 in 10 l)
+        entity_category=EntityCategory.CONFIG,
+    ),
+    # --- Leak protection profiles 1-8 (TRIO Lock) ---
+    *_profile_descriptions(
+        SyrConnectSelectEntityDescription(
+            key="getPF",  # Maximum flow (l/h, 0=off)
+            entity_category=EntityCategory.CONFIG,
+        )
+    ),
+    *_profile_descriptions(
+        SyrConnectSelectEntityDescription(
+            key="getPR",  # Return time to the present profile (h, 0=stays active)
+            entity_category=EntityCategory.CONFIG,
+        )
+    ),
+    *_profile_descriptions(
+        SyrConnectSelectEntityDescription(
+            key="getPT",  # Maximum leak duration (min, 0=off)
+            entity_category=EntityCategory.CONFIG,
+        )
+    ),
+    *_profile_descriptions(
+        SyrConnectSelectEntityDescription(
+            key="getPV",  # Maximum leak volume (l, 0=off)
+            entity_category=EntityCategory.CONFIG,
+        )
+    ),
+    # --- Leak protection monitoring (TRIO Lock) ---
+    SyrConnectSelectEntityDescription(
+        key="getLWT",  # Leakage warning threshold (%)
+        entity_category=EntityCategory.CONFIG,
+    ),
+    SyrConnectSelectEntityDescription(
+        key="getNMT",  # Time until the valve self-test becomes active (days)
+        entity_category=EntityCategory.CONFIG,
+    ),
+    SyrConnectSelectEntityDescription(
+        key="getNPT",  # Time until the alarm "flow sensor fault" becomes active (days)
+        entity_category=EntityCategory.CONFIG,
+    ),
+    # --- Microleakage test (TRIO Lock) ---
+    SyrConnectSelectEntityDescription(
+        key="getDMA",  # Microleakage alarm mode (1=warning, 2=alarm)
+        entity_category=EntityCategory.CONFIG,
+    ),
+    SyrConnectSelectEntityDescription(
+        key="getDRP",  # Microleakage test interval (1=daily, 2=weekly, 3=monthly)
+        entity_category=EntityCategory.CONFIG,
+    ),
+    SyrConnectSelectEntityDescription(
+        key="getDTT",  # Microleakage test time (stored as UTC, selected as local time)
         entity_category=EntityCategory.CONFIG,
     ),
     # --- Automatic backwash (RSA) ---
@@ -441,6 +526,18 @@ def _is_integer(value: Any) -> bool:
         True for a value `parse_int()` accepts, False for None, "" and anything else
     """
     return parse_int(value) is not None
+
+
+def _is_utc_time(value: Any) -> bool:
+    """Return True if a raw device value is a time of day (e.g. "04:00").
+
+    Args:
+        value: Raw value from the device status
+
+    Returns:
+        True for a value `parse_utc_time()` accepts, False for None, "" and anything else
+    """
+    return parse_utc_time(value) is not None
 
 
 def _is_hygiene_module_value(value: Any) -> bool:
@@ -661,6 +758,9 @@ def _build_device_selects(
     _add_hygiene_module_selects(builder)
     _add_backwash_selects(builder)
     _add_leak_protection_selects(builder)
+    _add_leak_protection_profile_selects(builder)
+    _add_leak_protection_monitoring_selects(builder)
+    _add_microleakage_selects(builder)
     _add_dosing_pump_selects(builder)
     return builder.entities
 
@@ -906,6 +1006,42 @@ def _add_leak_protection_selects(b: _SyrConnectSelectBuilder) -> None:
     b.offer_codes("getTMP", _is_integer)
 
 
+def _add_leak_protection_profile_selects(b: _SyrConnectSelectBuilder) -> None:
+    """Add the selects of the active leak protection profiles (getPAx).
+
+    The maximum flow (getPFx), the return time to the present profile (getPRx), the
+    maximum leak duration (getPTx) and the maximum leak volume (getPVx) of every active
+    profile. The device takes every value of the range; the steps are those of
+    `SETTING_VALUES`. The selects of a profile that is not active are removed by the
+    cleanup of the registry (`async_setup_entry`).
+    """
+    for number in get_active_leak_protection_profiles(b.status):
+        for key in _SYR_CONNECT_SELECT_PROFILE_KEYS:
+            b.offer_numeric_steps(f"{key}{number}")
+
+
+def _add_leak_protection_monitoring_selects(b: _SyrConnectSelectBuilder) -> None:
+    """Add the selects of the leak protection monitoring.
+
+    The leakage warning threshold (getLWT), the time without a valve movement until the
+    valve self-test (getNMT) and the time without turbine pulses until the alarm "flow
+    sensor fault" (getNPT).
+    """
+    b.offer_numeric_range("getLWT")
+    b.offer_numeric_range("getNMT")
+    b.offer_numeric_range("getNPT")
+
+
+def _add_microleakage_selects(b: _SyrConnectSelectBuilder) -> None:
+    """Add the microleakage test selects: alarm mode, test interval and test time."""
+    b.offer_codes("getDMA", _is_integer)
+    b.offer_codes("getDRP", _is_integer)
+    if b.allowed("getDTT", _is_utc_time):
+        b.entities.append(
+            SyrConnectUtcTimeSelect(b.coordinator, b.device_id, b.device_name, "getDTT")
+        )
+
+
 def _add_backwash_selects(b: _SyrConnectSelectBuilder) -> None:
     """Add the selects of the automatic backwash (RSA): backwash and reminder interval."""
     b.offer_numeric_steps("getRSA")
@@ -934,11 +1070,18 @@ async def async_setup_entry(
         "select",
         allowed_keys=set(),
         entry_id=coordinator.entry_id,
-        # The selects of the other cartridge types; their unique_id has the "_select" suffix
+        # The selects of the other cartridge types and, for a model with profile
+        # selects, of the leak protection profiles that are not active; their unique_id
+        # has the "_select" suffix
         hidden_keys=lambda status, model: {
             f"{key}_select"
-            for key in model.cartridge_dependent_keys
-            - model.reported_cartridge_keys(status)
+            for key in (
+                model.cartridge_dependent_keys - model.reported_cartridge_keys(status)
+            )
+            | (
+                get_inactive_profile_keys(status, _SYR_CONNECT_SELECT_PROFILE_KEYS)
+                & get_model_supported_keys(model, "select", set())
+            )
         },
     )
 
@@ -1138,6 +1281,108 @@ class SyrConnectRegenerationSelect(SyrConnectEntity, SelectEntity):
                 "Failed to set regeneration time for device %s: %s",
                 self._device_id,
                 err,
+            )
+            raise HomeAssistantError(
+                translation_domain=DOMAIN,
+                translation_key="set_value_failed",
+                translation_placeholders={
+                    "device": self._device_name,
+                    "entity": self._entity_name,
+                },
+            ) from err
+
+
+class SyrConnectUtcTimeSelect(SyrConnectEntity, SelectEntity):
+    """Select entity for a time of day that the device stores in UTC (getDTT).
+
+    The options are local times in steps of 15 minutes. The selected time is converted
+    to UTC with the time zone of Home Assistant for today's date, as the sensor converts
+    it back, so both follow daylight saving time.
+
+    Formats:
+    - Germany, winter (CET): option "05:00" -> "04:00"
+    - Germany, summer (CEST): option "06:00" -> "04:00"
+
+    Args:
+        coordinator: Data update coordinator
+        device_id: Device ID (serial number)
+        device_name: Device display name
+        sensor_key: Status key, e.g. "getDTT"
+    """
+
+    def __init__(
+        self,
+        coordinator: SyrConnectDataUpdateCoordinator,
+        device_id: str,
+        device_name: str,
+        sensor_key: str,
+    ) -> None:
+        """Initialize the select entity."""
+        super().__init__(
+            coordinator,
+            device_id,
+            device_name,
+            "select",
+            sensor_key,
+            unique_key=f"{sensor_key}_select",
+        )
+        self._sensor_key = sensor_key
+        self._options = _build_time_options(15)
+
+        self.entity_description = _SYR_CONNECT_SELECT_DESCRIPTIONS[sensor_key]
+
+        _LOGGER.debug(
+            "Created SyrConnectUtcTimeSelect object: device=%s key=%s unique_id=%s",
+            self._device_id,
+            self._sensor_key,
+            self._attr_unique_id,
+        )
+
+    @property
+    @override
+    def options(self) -> list[str]:
+        """Return the selectable local times."""
+        return self._options
+
+    @property
+    @override
+    def current_option(self) -> str | None:
+        """Return the configured time as local time."""
+        if self._device is None:
+            return None
+        utc_time = parse_utc_time(self._status.get(self._sensor_key))
+        if utc_time is None:
+            return None
+        today = dt_util.utcnow().replace(
+            hour=utc_time.hour, minute=utc_time.minute, second=0, microsecond=0
+        )
+        return dt_util.as_local(today).strftime("%H:%M")
+
+    @override
+    async def async_select_option(self, option: str) -> None:
+        """Write the selected local time to the device as UTC."""
+        if option not in self._options:
+            raise ServiceValidationError(
+                translation_domain=DOMAIN,
+                translation_key="invalid_option",
+                translation_placeholders={
+                    "entity": self._entity_name,
+                    "option": option,
+                },
+            )
+        hour, minute = (int(part) for part in option.split(":"))
+        today = dt_util.now().replace(hour=hour, minute=minute, second=0, microsecond=0)
+        val = dt_util.as_utc(today).strftime("%H:%M")
+
+        set_key = set_command(self._sensor_key)
+        try:
+            await self.coordinator.async_set_device_value(self._device_id, set_key, val)
+            _LOGGER.debug(
+                "Requested %s for device %s (value=%s)", set_key, self._device_id, val
+            )
+        except SyrConnectError as err:
+            _LOGGER.error(
+                "Failed to set %s for device %s: %s", set_key, self._device_id, err
             )
             raise HomeAssistantError(
                 translation_domain=DOMAIN,

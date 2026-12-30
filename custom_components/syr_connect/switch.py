@@ -1,15 +1,18 @@
 """Switch platform for SYR Connect integration."""
 
+from dataclasses import replace
 import logging
 from typing import Any, override
 
 from homeassistant.components.switch import SwitchEntity, SwitchEntityDescription
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .aiosyrconnect import (
+    LEAK_PROTECTION_PROFILES,
     SyrConnectError,
     build_flag_command,
     filling_refusal,
@@ -20,8 +23,8 @@ from .coordinator import SyrConnectConfigEntry, SyrConnectDataUpdateCoordinator
 from .data import SyrConnectDevice
 from .entity import SyrConnectEntity, async_add_device_entities
 from .helpers.device import get_device_model
-from .helpers.profile import get_model_supported_keys
-from .helpers.registry import build_unique_id, registry_cleanup
+from .helpers.profile import get_inactive_profile_keys, get_model_supported_keys
+from .helpers.registry import build_unique_id, find_entity_id, registry_cleanup
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -29,10 +32,40 @@ _LOGGER = logging.getLogger(__name__)
 PARALLEL_UPDATES = 1
 
 
+# Flags of the leak protection profiles 1-8 that are switches: key without the number
+# of the profile
+_SYR_CONNECT_SWITCH_PROFILE_KEYS = (
+    "getPB",
+    "getPM",
+    "getPW",
+)
+
+
+def _profile_descriptions(
+    template: SwitchEntityDescription,
+) -> tuple[SwitchEntityDescription, ...]:
+    """Return the descriptions of one flag of the leak protection profiles 1-8.
+
+    The eight profiles have the same flags, with the profile number appended to the
+    key: getPB1-getPB8, getPM1-getPM8, ...
+
+    Args:
+        template: Description of the flag; its key is the key without the number
+    """
+    return tuple(
+        replace(template, key=f"{template.key}{number}")
+        for number in LEAK_PROTECTION_PROFILES
+    )
+
+
 # Descriptions of all switches (boolean get<KEY>/set<KEY> settings)
 _SYR_CONNECT_SWITCH_TYPES: tuple[SwitchEntityDescription, ...] = (
     SwitchEntityDescription(
         key="getBPB",  # Profile change by button allowed (0 = blocked, 1 = allowed)
+        entity_category=EntityCategory.CONFIG,
+    ),
+    SwitchEntityDescription(
+        key="getBSA",  # Floor sensor monitoring
         entity_category=EntityCategory.CONFIG,
     ),
     SwitchEntityDescription(
@@ -62,6 +95,24 @@ _SYR_CONNECT_SWITCH_TYPES: tuple[SwitchEntityDescription, ...] = (
     SwitchEntityDescription(
         key="getMFL",  # Manual filling active flag (All-in-One+)
         entity_category=EntityCategory.CONFIG,
+    ),
+    *_profile_descriptions(
+        SwitchEntityDescription(
+            key="getPB",  # Buzzer of the leak protection profile
+            entity_category=EntityCategory.CONFIG,
+        )
+    ),
+    *_profile_descriptions(
+        SwitchEntityDescription(
+            key="getPM",  # Microleakage test of the leak protection profile
+            entity_category=EntityCategory.CONFIG,
+        )
+    ),
+    *_profile_descriptions(
+        SwitchEntityDescription(
+            key="getPW",  # Leak warning of the leak protection profile
+            entity_category=EntityCategory.CONFIG,
+        )
     ),
     SwitchEntityDescription(
         key="getSSA",  # Automatic backwash enabled flag (RSA)
@@ -98,14 +149,16 @@ async def async_setup_entry(
         entry,
         coordinator,
         async_add_entities,
-        lambda device: _build_device_switches(coordinator, device),
+        lambda device: _build_device_switches(hass, coordinator, device),
     )
 
 
 def _build_device_switches(
-    coordinator: SyrConnectDataUpdateCoordinator, device: SyrConnectDevice
+    hass: HomeAssistant,
+    coordinator: SyrConnectDataUpdateCoordinator,
+    device: SyrConnectDevice,
 ) -> list[SyrConnectBooleanSwitch]:
-    """Return the switches of one device."""
+    """Return the switches of one device and remove the ones of inactive profiles."""
     entities: list[SyrConnectBooleanSwitch] = []
     device_id = device["id"]
     device_name = device["name"]
@@ -123,7 +176,32 @@ def _build_device_switches(
         get_device_model(device), "switch", set()
     )
 
-    for sensor_key in sorted(supported_switch_keys):
+    # The switches of a leak protection profile only exist while the profile is active
+    # (getPAx). The ones of the other profiles are in the allowlist of the device file
+    # and therefore survive the registry_cleanup; they are removed individually here.
+    # A device without a status (not fetched yet) is not passed here
+    # (async_add_device_entities).
+    inactive_profile_keys = get_inactive_profile_keys(
+        status, _SYR_CONNECT_SWITCH_PROFILE_KEYS
+    )
+    registry = er.async_get(hass)
+    for sensor_key in sorted(inactive_profile_keys & supported_switch_keys):
+        # Found by unique_id, so a renamed or "_2"-suffixed switch is removed as well
+        stale_entity_id = find_entity_id(
+            registry,
+            "switch",
+            coordinator.entry_id,
+            device_id.lower(),
+            f"{sensor_key}_switch".lower(),
+        )
+        if stale_entity_id is not None:
+            _LOGGER.debug(
+                "Removing switch of an inactive profile from registry: %s",
+                stale_entity_id,
+            )
+            registry.async_remove(stale_entity_id)
+
+    for sensor_key in sorted(supported_switch_keys - inactive_profile_keys):
         if sensor_key not in status:
             _LOGGER.debug(
                 "%s not found in status for device %s.", sensor_key, device_id

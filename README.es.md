@@ -236,6 +236,7 @@ La integración ofrece una supervisión completa de los dispositivos:
 - Perfiles de protección contra fugas 1–8 (límite de volumen, duración máxima, umbral de caudal, indicadores de advertencia y de zumbador)
 - Temporizador de desactivación temporal
 - Umbral de advertencia de fuga (%)
+- Sensores de suelo emparejados (números de serie, TRIO Lock Connect)
 
 #### Prueba de microfugas (Trio DFR/LS, SafeTech, SafeTech+, TRIO Lock, SafeTech Lock)
 
@@ -296,6 +297,8 @@ La integración ofrece una supervisión completa de los dispositivos:
 #### Interruptores
 
 - **Zumbador en alarma**: Activar o desactivar el zumbador en caso de alarma.
+- **Supervisión del sensor de suelo**: Activar o desactivar la supervisión de los sensores de suelo (TRIO Lock Connect).
+- **Prueba de microfugas**, **Alerta de fuga**, **Zumbador** (por perfil): Activar o desactivar la prueba de microfugas, la alerta de fuga y el zumbador de cada perfil de protección contra fugas activo (TRIO Lock Connect).
 - **Permitir cambio de perfil en el dispositivo**: Permitir o bloquear el cambio del perfil de protección contra fugas con el botón del dispositivo.
 - **Modo de llenado**: Activar o desactivar el llenado automático (CLEAR PRO FILL All-in-One, AC All-in-One 3228 Connect, AC 3200 Connect y sus dispositivos idénticos de otras marcas, All-in-One+).
 - **Llenado inicial**: Iniciar o detener el llenado inicial (CLEAR PRO FILL All-in-One, AC All-in-One 3228 Connect, AC 3200 Connect y sus dispositivos idénticos de otras marcas, All-in-One+).
@@ -321,6 +324,8 @@ La integración ofrece una supervisión completa de los dispositivos:
 - **Dosificación** (NeoDos Connect): Tamaño del bidón, líquido de dosificación y modo de funcionamiento.
 - **Retrolavado** (retrolavado automático RSA): Intervalo de retrolavado e intervalo de recordatorio de retrolavado (1–365 días).
 - **Protección contra fugas** (Safe-T+): Nivel de protección contra fugas en presencia y en ausencia (un nivel en ausencia activa el perfil de ausencia, «Apagado» vuelve al perfil de presencia), fuga de tiempo y desactivación temporal de la protección contra fugas.
+- **Protección contra fugas** (TRIO Lock Connect): Umbral de fuga de volumen, tiempo de protección contra fugas, umbral de fuga de caudal y tiempo de retorno al perfil Presente de cada perfil de protección contra fugas activo («0» desactiva un umbral o el retorno), umbral de aviso de fuga, duración de alarma, desactivación temporal de la protección contra fugas, tiempo hasta la autoprueba de la válvula y tiempo hasta la alarma del sensor de caudal.
+- **Prueba de microfugas** (TRIO Lock Connect): Modo de alarma (advertencia o alarma), intervalo de prueba (diario, semanal o mensual) y hora de la prueba (intervalos de 15 minutos).
 
 #### Control de la válvula
 

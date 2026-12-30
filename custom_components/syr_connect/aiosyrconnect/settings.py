@@ -38,6 +38,59 @@ _FILLING_VOLUMES = sorted(
     }
 )
 
+# Leak protection profiles 1-8: every profile has the same settings, with the number of
+# the profile appended to the key (getPV1-getPV8)
+_LEAK_PROTECTION_PROFILES = range(1, 9)
+
+# Maximum flow of a leak protection profile (getPF1-getPF8) in l/h: 0=off, 100-5000 in
+# steps of 100
+_PROFILE_FLOWS = range(0, 5001, 100)
+
+# Return time of a leak protection profile to the present profile (getPR1-getPR8) in
+# hours: 0=the profile stays active, 1-24 hours in steps of 1 hour, then 2-29 days in
+# steps of 1 day
+_PROFILE_RETURN_TIMES = sorted(
+    {
+        *range(25),
+        *range(48, 697, 24),
+    }
+)
+
+# Maximum leak duration of a leak protection profile (getPT1-getPT8) in minutes: 0=off,
+# 5-60 in steps of 5, 60-1500 in steps of 30
+_PROFILE_DURATIONS = sorted(
+    {
+        0,
+        *range(5, 61, 5),
+        *range(60, 1501, 30),
+    }
+)
+
+# Maximum leak volume of a leak protection profile (getPV1-getPV8) in liters: 0=off,
+# 10-100 in steps of 10, 100-1000 in steps of 50, 1000-9000 in steps of 100
+_PROFILE_VOLUMES = sorted(
+    {
+        0,
+        *range(10, 101, 10),
+        *range(100, 1001, 50),
+        *range(1000, 9001, 100),
+    }
+)
+
+
+def _profile_values(key: str, values: Sequence[int]) -> dict[str, Sequence[int]]:
+    """Return the values of one setting for the leak protection profiles 1-8.
+
+    Args:
+        key: Status key of the setting without the number of the profile, e.g. "getPV"
+        values: Raw values of the setting in ascending order
+
+    Returns:
+        Status key with the number of the profile (getPV1-getPV8) -> raw values
+    """
+    return {f"{key}{number}": values for number in _LEAK_PROTECTION_PROFILES}
+
+
 # Raw values of the settings: status key -> allowed raw values in ascending order. The
 # values of a model can differ (`setting_values` of the signature).
 SETTING_VALUES: Mapping[str, Sequence[int]] = {
@@ -63,10 +116,21 @@ SETTING_VALUES: Mapping[str, Sequence[int]] = {
     # Remaining capacity warning threshold (getCWL) in %: 1-10 in steps of 1
     "getCWL": range(1, 11),
     "getCWF": _HYGIENE_PERIODIC_DAYS,
+    # Microleakage alarm mode (getDMA): 1=warning, 2=alarm, which also closes the valve
+    "getDMA": [
+        1,
+        2,
+    ],
     # Operating mode of the dosing pump (getDMO): 0=automatic, 1=running-in,
     # 2=disinfection, 3=low
     "getDMO": [
         0,
+        1,
+        2,
+        3,
+    ],
+    # Microleakage test interval (getDRP): 1=daily, 2=weekly, 3=monthly
+    "getDRP": [
         1,
         2,
         3,
@@ -118,6 +182,9 @@ SETTING_VALUES: Mapping[str, Sequence[int]] = {
     # Maximum output conductivity (getLOT, HVE/HVE+ cartridge): raw 0-20, in 10 µS/cm
     # (0-200 µS/cm, 0 = off)
     "getLOT": range(21),
+    # Leakage warning threshold (getLWT) in % of the leak volume and duration: 80-99 in
+    # steps of 1
+    "getLWT": range(80, 100),
     # Minimum humidity threshold (getMIH): 0-95 % in steps of 5. The lower boundary 0
     # doubles as "Off" (per docs/syrconnect-protocol.md), so it has no off value.
     "getMIH": range(0, 96, 5),
@@ -133,8 +200,18 @@ SETTING_VALUES: Mapping[str, Sequence[int]] = {
     # Maximum temperature threshold (getMXT): raw 1/10 °C, 1-50 °C in steps of 1 °C; off
     # is a value of its own (`SETTING_OFF_VALUES`)
     "getMXT": range(10, 501, 10),
+    # Time without a valve movement until the valve self-test (getNMT) in days: 1-61 in
+    # steps of 1
+    "getNMT": range(1, 62),
+    # Time without turbine pulses until the alarm A8 "flow sensor fault" (getNPT) in days:
+    # 1-365 in steps of 1
+    "getNPT": range(1, 366),
     # Soft water hardness (getOWH): 0-100 in steps of 1, in the unit of getWHU
     "getOWH": range(101),
+    **_profile_values("getPF", _PROFILE_FLOWS),
+    **_profile_values("getPR", _PROFILE_RETURN_TIMES),
+    **_profile_values("getPT", _PROFILE_DURATIONS),
+    **_profile_values("getPV", _PROFILE_VOLUMES),
     # Filling processes period (getRCD): 0=hour, 1=day, 2=week, 3=month (empty value =
     # undefined)
     "getRCD": [

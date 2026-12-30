@@ -194,6 +194,7 @@ def test_hygbox_flushing_temperature_without_device(
 
 
 def test_hygbox_switches_are_inverted(
+    hass: HomeAssistant,
     create_mock_coordinator: Callable[..., MagicMock],
 ) -> None:
     """getFD1-3 report the flushing as disabled, the switches show it as enabled."""
@@ -201,7 +202,7 @@ def test_hygbox_switches_are_inverted(
     coordinator = create_mock_coordinator({"devices": [device]})
     switches = {
         entity._sensor_key: entity
-        for entity in _build_device_switches(coordinator, device)
+        for entity in _build_device_switches(hass, coordinator, device)
         if isinstance(entity, SyrConnectBooleanSwitch)
     }
 
